@@ -1,0 +1,32 @@
+{%- assign now_epoch = site.time | date: '%s' | plus: 0 -%}
+{%- assign open_cards = '' -%}{%- assign tba_cards = '' -%}{%- assign past_cards = '' -%}
+{%- for event in include.entries -%}
+  {%- assign event_prevyear = event.year | minus: 1 -%}
+  {%- assign offset = '-1200' -%}{%- if event.timezone == 'Asia/Taipei' -%}{%- assign offset = '+0800' -%}{%- endif -%}
+  {%- for raw_deadline in event.deadline -%}
+    {%- assign deadline_index = forloop.index0 -%}
+    {%- assign resolved_deadline = raw_deadline | replace: '%y', event.year | replace: '%Y', event_prevyear -%}
+    {%- assign deadline_epoch = resolved_deadline | append: ' ' | append: offset | date: '%s' | plus: 0 -%}
+    {%- capture rendered_card -%}{% include card.html conf=event i=deadline_index series_links=include.series_links %}{%- endcapture -%}
+    {%- if resolved_deadline == 'TBA' -%}
+      {%- assign tba_cards = tba_cards | append: rendered_card -%}
+    {%- elsif deadline_epoch > now_epoch -%}
+      {%- assign open_cards = open_cards | append: rendered_card -%}
+    {%- else -%}
+      {%- assign past_cards = past_cards | append: rendered_card -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+<section aria-labelledby="h-open"{% if open_cards == '' %} hidden{% endif %}>
+  <h2 id="h-open" class="section-title">報名・徵稿中・即將舉行</h2>
+  <div class="list" id="list-open">{{ open_cards }}</div>
+</section>
+<section aria-labelledby="h-tba" id="sec-tba"{% if tba_cards == '' %} hidden{% endif %}>
+  <h2 id="h-tba" class="section-title">截止時間待公布 <small>活動日期與報名方式請見官方公告</small></h2>
+  <div class="list" id="list-tba">{{ tba_cards }}</div>
+</section>
+<p class="empty" id="empty" hidden>沒有符合條件的活動。可重設篩選，或查看其他日期與類型。</p>
+<details class="past" id="sec-past"{% if include.past_open %} open{% endif %}{% if past_cards == '' %} hidden{% endif %}>
+  <summary><h2 class="section-title">已截止・歷年時程 <small id="past-count"></small></h2></summary>
+  <div class="list" id="list-past">{{ past_cards }}</div>
+</details>

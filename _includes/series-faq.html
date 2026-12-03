@@ -1,8 +1,8 @@
 {%- assign latest = include.latest -%}
-{%- capture q1 -%}{{ page.name }} {{ latest.year }} 什麼時候報名？{%- endcapture -%}
+{%- capture q1 -%}{{ page.name }} {{ latest.year }} {% if latest.deadline_kind == 'cfp' %}什麼時候截止徵稿？{% else %}什麼時候報名？{% endif %}{%- endcapture -%}
 {%- capture a1 -%}
-{%- if latest.deadline[0] == "TBA" -%}{{ page.name }} {{ latest.year }} 的報名時間尚未公布。{% if page.schedule %}依往年時程，大約是{{ page.schedule }}。{% endif %}正式公告後本頁會立即更新倒數。
-{%- else -%}{{ page.name }} {{ latest.year }} 的報名截止時間為{% for d in latest.deadline %}{% unless forloop.first %}、{% endunless %} {{ d | date: "%Y/%m/%d %H:%M" }}{% endfor %}（{% if latest.timezone == "Asia/Taipei" %}台北時間{% else %}{{ latest.timezone | default: "AoE" }}{% endif %}）。{% if latest.comment %}{{ latest.comment }}。{% endif %}
+{%- if latest.deadline[0] == "TBA" -%}{{ page.name }} {{ latest.year }} 的報名截止時間尚未公布。{% if page.schedule %}依往年時程，大約是{{ page.schedule }}。{% endif %}正式公告後本頁會立即更新倒數。
+{%- else -%}{{ page.name }} {{ latest.year }} 的期限為{% for d in latest.deadline %}{% unless forloop.first %}；{% endunless %}{{ latest.deadline_labels[forloop.index0] | default: '報名截止' }} {{ d | date: "%Y/%m/%d %H:%M" }}{% endfor %}（{% if latest.timezone == "Asia/Taipei" %}台北時間{% else %}{{ latest.timezone | default: "AoE" }}{% endif %}）。{% if latest.comment %}{{ latest.comment }}。{% endif %}
 {%- endif -%}
 {%- endcapture -%}
 {%- capture q2 -%}{{ page.name }} 適合誰參加？{%- endcapture -%}

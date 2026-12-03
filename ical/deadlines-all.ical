@@ -1,4 +1,5 @@
 ---
 layout: null
+sitemap: false
 ---
-{% include ical.ics conferences=site.data.conferences calname="台灣資安活動截止日" %}
+{%- include ical.ics conferences=site.data.conferences calname="台灣資安活動截止日" -%}

@@ -4,14 +4,34 @@
 # start / end（YYYY-MM-DD）為選填，有填會用來顯示活動日期並產生 Google 活動結構化資料。
 # 報名時間尚未公布的活動，deadline 請填 "TBA"。
 
+- name: TWISA CIX 交流會-03｜AI 數位靶場、超合成資料與未來防禦
+  series: cix
+  year: 2026
+  date: Dec 18 17:00 - 18:30
+  start: 2026-12-18
+  end: 2026-12-18
+  description: 台灣資訊安全協會主辦的線上技術交流，由陳志誠 Terry Chen 分享 AI 自動化攻擊、數位靶場與防禦驗證，透過 Google Meet 進行。
+  comment: 活動時間為 12/18 17:00–18:30（台北時間）；採報名審核制，通過後以電子郵件通知會議連結。官方未公告報名截止時間，請提早至官網報名
+  deadline_labels: [報名截止]
+  source: https://www.twisa.org/events/
+  verified: 2026-12-03
+  link: https://cix.twisa.org/cix-03
+  deadline:
+    - "TBA"
+  timezone: Asia/Taipei
+  place: Online
+  tags: [EDU, ONLINE]
+
 - name: TeamT5 Security Camp 資安培訓營
   series: teamt5-camp
   year: 2027
   date: Jan 19 - Jan 22、Jan 29
   start: 2027-01-19
   end: 2027-01-29
-  description: 資安公司 TeamT5 杜浦數位安全舉辦的第七屆免費資安培訓營，對象為具資安基礎的國內大專院校與碩士在學生，需先索取並繳交入營題目作答。課程免費、提供午餐，需繳 NT$1,000 保證金（全勤退還）。
-  comment: 入營題目作答 11/30 截止（官網未註明時間，以 23:59 倒數）；12/18 寄發錄取通知
+  description: 資安公司 TeamT5 杜浦數位安全舉辦的第七屆免費資安培訓營，對象為具資安基礎的國內大專院校與碩士在學生，需先索取並繳交入營題目作答。課程免費、提供午餐，需繳 NT$1,000 保證金（全勤或請假不超過一天可退還）。
+  comment: 入營作答已於 11/30 截止（官網未註明時間，以 23:59 作為本站提醒時間）；12/18 寄發錄取通知、2027/1/1 寄發備取通知
+  deadline_labels: [入營作答繳交截止]
+  verified: 2026-12-03
   link: https://teamt5.org/tw/events/teamt5-security-camp-2027-info
   deadline:
     - "2026-11-30 23:59"
@@ -22,9 +42,10 @@
 - name: THJCC CTF 臺灣高中職聯合資安競賽
   series: thjcc
   year: 2027
-  date: 2027 年 2 月（預估）
-  description: 由高中生資訊社群 SCINT、SCIST 等共同舉辦的新手友善線上 CTF，題型涵蓋 Web、Reverse、Crypto、Pwn、Misc，限台灣高中職學生參加競獎。
-  comment: 尚未公告。上屆冬季賽 1/22 截止報名、2 月比賽，公告後更新
+  date: 2027 年，日期待公布
+  description: 由 SCINT 北臺灣學生資訊社群、SCAICT 中部高中電資社團聯合會議與 SCIST 南臺灣學生資訊社群共同主辦的高中職資安競賽，推廣資訊安全教育與實作交流。第四屆參賽規則與時程待官方公布。
+  comment: 2027 第四屆官網已上線，截至 2026/12/3 尚未公布報名與比賽日期
+  verified: 2026-12-03
   link: https://thjcc.org/
   deadline:
     - "TBA"
@@ -50,12 +71,15 @@
 - name: AIS3 EOF CTF
   series: ais3-eof-ctf
   year: 2027
-  date: 初賽 2026 年 12 月（線上）、決賽 2027 年初（實體）
-  description: 教育部跨領域資通訊安全人才培育計畫主辦的 AIS3 EOF 資安搶旗競賽，以 4 人一隊報名，限學生參加。前三名可直接通過 AIS3 好厲駭初選。
-  comment: 截至 11/8 尚未公告。往年約 11 月底開放報名、12 月中截止，公告後更新
+  date: 初賽 2026/12/19–12/21、決賽 2027/01/16–01/17
+  start: 2026-12-19
+  end: 2027-01-17
+  description: 教育部跨領域資通訊安全人才培育計畫主辦的學生資安搶旗競賽，每隊 4 人且每位隊員皆須填寫報名表並附學生資格證明。初賽於線上舉行，決賽於板橋中華電信學院進行。
+  comment: 報名 11/11 09:00 至 12/7 17:00；初賽依官網時程區為 12/19–12/21，另段文字寫 12/22，請以主辦最新通知確認；決賽 2027/1/16–1/17
+  verified: 2026-12-03
   link: https://ais3.org/eof/
   deadline:
-    - "TBA"
+    - "2026-12-07 17:00"
   timezone: Asia/Taipei
   place: Taiwan
   tags: [EDU, ONLINE, ONSITE]
@@ -67,10 +91,13 @@
   start: 2027-03-25
   end: 2027-03-27
   description: 勞動部勞動力發展署技能檢定中心主辦，青年組設有「網路安全」職類。第57屆分區技能競賽 116 年 3 月分區舉行，青少年組 3/22–3/24、青年組 3/25–3/27，優勝者晉級全國賽並爭取國手資格。
-  comment: 網路報名 11/24 09:00 起。南區至 12/7 中午 12:00、北區至 12/7 24:00（此處以較早者倒數）；書面資料須於 12/8 前寄出（郵戳為憑）
+  comment: 北、中、南區網路報名皆為 11/24 09:00 至 12/7 24:00（即 12/8 00:00）；書面資料須於 12/8 前寄出（郵戳為憑），列印截止及職類場地請查所屬分區簡章
+  deadline_labels: [分區賽網路報名截止]
+  source: https://yct168.wda.gov.tw/News_Content.aspx?n=3457B06B7217EC61&s=9A67E9544D330F61&sms=9F8CD839BDD2F62F
+  verified: 2026-12-03
   link: https://www.wdasec.gov.tw/
   deadline:
-    - "2026-12-07 12:00"
+    - "2026-12-08 00:00"
   timezone: Asia/Taipei
   place: Taiwan
   tags: [EDU, ONSITE]
@@ -108,10 +135,15 @@
   start: 2027-03-13
   end: 2027-03-13
   description: 由學生自發籌辦的計算機年會，議程涵蓋資安、開源與各類技術主題，2027 年會於中央研究院人文社會科學館舉行。
-  comment: 徵稿時程尚未公布（上屆一般議程投稿於 1 月下旬截止）
-  link: https://sitcon.org/2027/
+  comment: 早鳥投稿已於 11/29 截止；一般議程、開放式議程與 Demo 展的投稿及稿件修改至 2027/1/15 23:59，非會眾索票期限
+  deadline_labels: [早鳥徵稿截止, 正式徵稿截止]
+  deadline_kind: cfp
+  source: https://sitcon.org/2027/cfp/
+  verified: 2026-12-03
+  link: https://sitcon.org/2027/cfp/
   deadline:
-    - "TBA"
+    - "2026-11-29 23:59"
+    - "2027-01-15 23:59"
   timezone: Asia/Taipei
   place: Taipei, Taiwan
   tags: [EDU, ONSITE]
@@ -123,10 +155,14 @@
   start: 2027-05-04
   end: 2027-05-06
   description: 由 iThome 主辦的 CYBERSEC 2027 臺灣資安大會，於南港展覽館 2 館舉行，為亞洲規模最大的資安會議與展覽之一。
-  comment: 倒數至大會首日開幕
-  link: https://cybersec.ithome.com.tw/
+  comment: 議程徵稿已於 11/30 截止（官方未註明時間，以 23:59 作為本站提醒時間）；非會眾報名截止。大會 2027/5/4–5/6 於南港展覽館 2 館舉行
+  deadline_labels: [議程徵稿截止]
+  deadline_kind: cfp
+  source: https://cybersec.ithome.com.tw/2027/CFP
+  verified: 2026-12-03
+  link: https://cybersec.ithome.com.tw/2027/CFP
   deadline:
-    - "2027-05-04 09:00"
+    - "2026-11-30 23:59"
   timezone: Asia/Taipei
   place: Taipei, Taiwan
   tags: [EDU, ONSITE]
@@ -138,7 +174,7 @@
   start: 2026-10-17
   end: 2026-11-27
   description: 數位發展部資通安全署主辦的 115 年度資安技能金盾獎競賽，分高中職組與大專院校組，為國內歷史最悠久的學生資安競賽之一。
-  comment: 報名已截止；入圍決賽隊伍預計 10/30 公告
+  comment: 報名已截止；原列決賽日期為 11/27，最新賽程與結果請查主辦單位公告
   link: https://csc.nics.nat.gov.tw/
   deadline:
     - "2026-09-30 17:00"

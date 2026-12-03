@@ -62,6 +62,9 @@
 | `start` / `end` |  | 活動起訖日（`YYYY-MM-DD`），用來顯示日期並產生 Google 搜尋的活動結構化資料，建議填寫 |
 | `description` |  | 活動簡介 |
 | `comment` |  | 補充說明，例如多個 deadline 各代表什麼 |
+| `deadline_labels` |  | 與 `deadline` 順序相同的期限名稱，例如 `[早鳥徵稿截止, 正式徵稿截止]`；省略時顯示「報名截止」，同時用於網頁與行事曆 |
+| `deadline_kind` |  | 議程徵稿填 `cfp`，區分講者投稿與會眾報名 |
+| `source` / `verified` |  | 官方公告網址與實際查核日期（`YYYY-MM-DD`），會顯示在活動卡片；未填 `source` 時使用 `link` |
 | `place` |  | 地點 |
 | `series` |  | 所屬活動系列，對應 [`_series/`](_series) 底下的介紹頁（例如 `ais3`、`golden-shield`），會出現在 `/events/<series>/` 頁面 |
 | `tags` |  | `EDU`（教育活動）、`ONLINE`（線上）、`ONSITE`（實體），定義在 [`_data/types.yml`](_data/types.yml) |
@@ -78,7 +81,7 @@
     - "2026-5-31 18:00"   # 甄選資料繳交截止
 ```
 
-小提醒：整點 `{h}:00` 會自動顯示為 `{h-1}:59:59`，避免跨時區的午夜混淆。網頁上所有時間會自動轉成瀏覽者的當地時間。
+截止時間會按公告的時區計算，網頁顯示為瀏覽者的當地時間；例如台北時間 12/7 24:00 請存成 `12/8 00:00`，不要改成中午或提前一秒。
 
 ### 收錄標準
 
@@ -104,6 +107,14 @@ jekyll serve   # http://localhost:4000/
 
 純資料修改不需要本地環境，直接在 GitHub 網頁上改即可。
 
+### 搜尋收錄與 SEO
+
+網站使用 Jekyll 產生可直接爬取的活動、分類與系列頁面，並提供 canonical、分享摘要、活動及麵包屑結構化資料。`jekyll-sitemap` 自動建立 `/sitemap.xml`，`/robots.txt` 提供網站地圖位置。
+
+部署後可在 [Google Search Console](https://search.google.com/search-console) 驗證 `taiwan-security-deadlines.sectools.tw`，提交 `https://taiwan-security-deadlines.sectools.tw/sitemap.xml`，並用網址檢查工具查看首頁、`/conferences/` 與活動系列頁的收錄狀態。網站地圖與結構化資料不保證排名或複合式搜尋結果；應持續更新官方期限與有用內容。
+
+研究與研討會投稿準備工具：[研知 Research Toolkit](https://research.sectools.tw/)。
+
 ## 🐛 已知問題
 
 * iPhone Safari 顯示可能有 bug，歡迎 PR 修復
@@ -111,3 +122,24 @@ jekyll serve   # http://localhost:4000/
 ## 📄 License
 
 [MIT](LICENSE)。本專案基於 [ai-deadlines](https://github.com/abhshkdz/ai-deadlines)（MIT License, © Abhishek Das）並參考 [sec-deadlines](https://github.com/sec-deadlines/sec-deadlines.github.io) 修改而成，沿用相同授權並保留原作者聲明。
+
+### 分享與社群收錄
+
+- `/getting-started/`：第一次選擇 CTF、營隊或研討會的新手指南。
+- `/share/`：可複製的網站介紹、Markdown 連結與 GitHub 活動推薦表。
+- 首頁支援 `q`、`tags`、`window=7|30`、`kind=cfp` 篩選網址；按「分享這組篩選」即可複製。分享不會代替使用者發文。
+- `.github/ISSUE_TEMPLATE/event.yml` 收集官方來源與期限，由維護者核實後收錄。
+- 頁尾「活動資料最近查核」取自資料的 `verified` 欄位，與頁面建置時間分開顯示。
+
+### 發布前檢查
+
+```bash
+jekyll build
+ruby .github/scripts/check_site.rb _site
+ruby .github/scripts/check_ical.rb
+node .github/scripts/check_filters.cjs
+node --check static/js/main.js
+node --check static/js/share.js
+```
+
+活動列表在建置時即分為待截止、期限待公布與歷年資料，JavaScript 會隨時間更新分區。建置分類目前支援台北時間與 AoE；新增其他時區前請先擴充 `_includes/deadline-lists.html` 與驗證腳本。

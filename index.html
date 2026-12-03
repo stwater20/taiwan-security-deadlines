@@ -2,7 +2,7 @@
 ---
 {%- assign y1 = site.time | date: "%Y" -%}
 {%- assign y2 = y1 | plus: 1 -%}
-{%- assign page_title = y1 | append: "–" | append: y2 | append: " 資安競賽、CTF 比賽、資安課程報名時間總整理｜台灣資安活動行事曆" -%}
+{%- assign page_title = y1 | append: "–" | append: y2 | append: " 台灣資安活動、研討會與 CTF 報名截止｜資安行事曆" -%}
 {%- assign page_url = site.url | append: site.baseurl | append: "/" -%}
 <!doctype html>
 <html lang="zh-Hant-TW">
@@ -52,14 +52,14 @@
       <div class="wrap">
         {% include topbar.html %}
 
-        <h1>台灣資安競賽・課程<br class="br-sm">報名時間總整理</h1>
+        <h1>台灣資安活動・研討會<br class="br-sm">報名與徵稿截止總整理</h1>
         <p class="lead">
           {{ y1 }}–{{ y2 }} 台灣資安競賽、CTF 比賽、資安課程與營隊、資安研討會的報名時間與截止倒數：
           AIS3、臺灣好厲駭、金盾獎、HITCON、CYBERSEC、MyFirstCTF、全國技能競賽……一頁看完、一鍵訂閱行事曆。
         </p>
 
         <div class="stats" aria-live="polite">
-          <div class="stat"><b id="stat-open">–</b><span>個活動報名中</span></div>
+          <div class="stat"><b id="stat-open">–</b><span>筆報名・徵稿待截止</span></div>
           <div class="stat"><b id="stat-next">–</b><span id="stat-next-label">最近截止</span></div>
           <div class="stat"><b>{{ site.data.conferences.size }}</b><span>筆收錄活動</span></div>
         </div>
@@ -80,6 +80,11 @@
     </header>
 
     <main id="list" class="wrap">
+      <nav class="discovery-grid" aria-label="選擇你的下一步">
+        <a href="{{ site.baseurl }}/getting-started/"><b>第一次接觸資安？</b><span>從 CTF、營隊或年會找到起點</span></a>
+        <a href="{{ site.baseurl }}/conferences/"><b>準備分享研究成果</b><span>查看研討會與議程徵稿期限</span></a>
+        <a href="{{ site.baseurl }}/share/"><b>讓更多人找到活動</b><span>分享行事曆・推薦活動收錄</span></a>
+      </nav>
       <div class="toolbar" role="search">
         <label class="search">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
@@ -92,31 +97,17 @@
         </div>
       </div>
 
+      <noscript><p class="notice">以下活動已依建置時的期限分類；啟用 JavaScript 可使用即時倒數、搜尋與分享篩選。</p></noscript>
+      <div class="filter-options">
+        <label>截止範圍 <select id="deadline-window"><option value="all">全部時程</option><option value="7">7 天內截止</option><option value="30">30 天內截止</option></select></label>
+        <label>期限類型 <select id="deadline-kind"><option value="all">所有類型</option><option value="cfp">議程徵稿 CFP</option></select></label>
+        <button class="btn btn-sm" type="button" id="reset-filters">重設篩選</button>
+        <button class="btn btn-sm" type="button" id="share-filters">分享這組篩選</button>
+      </div>
+      <p id="filter-summary" class="filter-summary" role="status"></p>
       <p class="notice" role="note">ⓘ 資訊整理自各主辦單位公開資料，僅供參考；報名前請以<b>主辦單位官方公告</b>為準。<a href="{{ site.baseurl }}/disclaimer/">免責聲明</a></p>
 
-      <section aria-labelledby="h-open">
-        <h2 id="h-open" class="section-title">報名中・即將舉行</h2>
-        <div class="list" id="list-open">
-        {%- for conf in site.data.conferences -%}
-        {%- assign range_end = conf.deadline.size | minus: 1 -%}
-        {%- for i in (0..range_end) -%}
-          {% include card.html conf=conf i=i series_links=true %}
-        {%- endfor -%}
-        {%- endfor -%}
-        </div>
-      </section>
-
-      <section aria-labelledby="h-tba" id="sec-tba">
-        <h2 id="h-tba" class="section-title">時程未公布 <small>依往年慣例預告，公告後更新</small></h2>
-        <div class="list" id="list-tba"></div>
-      </section>
-
-      <p class="empty" id="empty" hidden>找不到符合條件的活動。</p>
-
-      <details class="past" id="sec-past">
-        <summary><h2 class="section-title">已截止 <small id="past-count"></small></h2></summary>
-        <div class="list" id="list-past"></div>
-      </details>
+      {% include deadline-lists.html entries=site.data.conferences series_links=true %}
 
       <section class="series-index" aria-labelledby="h-series">
         <h2 id="h-series" class="section-title">活動介紹與歷年報名時程</h2>
@@ -129,6 +120,8 @@
       </section>
 
       {% include category-nav.html %}
+
+      {% include research-tools.html %}
 
       <section class="about" aria-labelledby="h-about">
         <h2 id="h-about">關於這個網站</h2>

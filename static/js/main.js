@@ -33,7 +33,6 @@
     year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short',
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   });
-  var fmtShort = new Intl.DateTimeFormat('zh-TW', { month: 'numeric', day: 'numeric' });
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
@@ -56,6 +55,7 @@
       el: el,
       deadline: d,
       tags: (el.getAttribute('data-tags') || '').split(/\s+/),
+      kind: el.getAttribute('data-kind'),
       text: el.textContent.replace(/\s+/g, ' ').toLowerCase(),
       num: el.querySelector('.cd-num'),
       unit: el.querySelector('.cd-unit')
@@ -66,9 +66,9 @@
       if (gcal) {
         var stamp = gcalStamp(d);
         gcal.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-          '&text=' + encodeURIComponent(el.getAttribute('data-title') + ' 報名截止') +
+          '&text=' + encodeURIComponent(el.getAttribute('data-title') + ' ' + (el.getAttribute('data-deadline-label') || '報名截止')) +
           '&dates=' + stamp + '/' + stamp +
-          '&details=' + encodeURIComponent(el.getAttribute('data-link')) +
+          '&details=' + encodeURIComponent(el.getAttribute('data-link') + '\n' + (el.getAttribute('data-comment') || '')) +
           '&location=' + encodeURIComponent(el.getAttribute('data-place') || '');
         gcal.hidden = false;
       }
@@ -108,6 +108,7 @@
       document.getElementById('stat-next-label').textContent = '後截止：' + next.el.getAttribute('data-title');
     } else {
       document.getElementById('stat-next').textContent = '—';
+      document.getElementById('stat-next-label').textContent = '目前沒有待截止期限';
     }
     return groups;
   }
@@ -140,10 +141,31 @@
   // Filtering ------------------------------------------------------------
   var q = document.getElementById('q');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var windowSelect = document.getElementById('deadline-window');
+  var kindSelect = document.getElementById('deadline-kind');
+  var params = new URLSearchParams(location.search);
   var active = [];
+  var validTags = chips.map(function (c) { return c.getAttribute('data-tag'); });
   if (chips.length) {
     try { active = JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch (e) { active = []; }
+    if (!Array.isArray(active)) active = [];
+    if (params.has('tags')) active = params.get('tags').split(',');
+    active = active.filter(function (tag) { return validTags.indexOf(tag) >= 0; });
   }
+  if (q && params.has('q')) q.value = params.get('q');
+  if (windowSelect && ['all', '7', '30'].indexOf(params.get('window')) >= 0) windowSelect.value = params.get('window');
+  if (kindSelect && ['all', 'cfp'].indexOf(params.get('kind')) >= 0) kindSelect.value = params.get('kind');
+  function syncURL() {
+    if (!q) return;
+    var state = new URLSearchParams();
+    if (q.value.trim()) state.set('q', q.value.trim());
+    // An explicit empty tag list prevents a recipient's saved filters changing this view.
+    state.set('tags', active.join(','));
+    if (windowSelect && windowSelect.value !== 'all') state.set('window', windowSelect.value);
+    if (kindSelect && kindSelect.value !== 'all') state.set('kind', kindSelect.value);
+    history.replaceState(null, '', location.pathname + '?' + state.toString() + location.hash);
+  }
+  function changed() { syncURL(); filter(); }
   chips.forEach(function (c) {
     var tag = c.getAttribute('data-tag');
     c.setAttribute('aria-pressed', active.indexOf(tag) >= 0 ? 'true' : 'false');
@@ -152,17 +174,39 @@
       if (i >= 0) active.splice(i, 1); else active.push(tag);
       c.setAttribute('aria-pressed', i >= 0 ? 'false' : 'true');
       try { localStorage.setItem(STORE_KEY, JSON.stringify(active)); } catch (e) {}
-      filter();
+      changed();
     });
   });
-  if (q) q.addEventListener('input', filter);
+  if (q) q.addEventListener('input', changed);
+  if (windowSelect) windowSelect.addEventListener('change', changed);
+  if (kindSelect) kindSelect.addEventListener('change', changed);
+  function resetFilters() {
+    if (q) q.value = '';
+    if (windowSelect) windowSelect.value = 'all';
+    if (kindSelect) kindSelect.value = 'all';
+    active = [];
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    changed();
+  }
+  var reset = document.getElementById('reset-filters');
+  if (reset) reset.addEventListener('click', resetFilters);
+  var shareFilters = document.getElementById('share-filters');
+  if (shareFilters) shareFilters.addEventListener('click', function () {
+    syncURL();
+    window.copyShareText(location.origin + location.pathname + location.search, shareFilters);
+  });
 
   function filter() {
     var terms = (q ? q.value : '').trim().toLowerCase().split(/\s+/).filter(Boolean);
     var counts = { open: 0, tba: 0, past: 0 };
+    var horizon = windowSelect && windowSelect.value !== 'all' ? +windowSelect.value * DAY : null;
+    var now = Date.now();
     items.forEach(function (it) {
       var ok = active.every(function (t) { return it.tags.indexOf(t) >= 0; }) &&
-        terms.every(function (t) { return it.text.indexOf(t) >= 0; });
+        terms.every(function (t) { return it.text.indexOf(t) >= 0; }) &&
+        (!kindSelect || kindSelect.value === 'all' || it.kind === kindSelect.value) &&
+        (!horizon || (it.deadline && it.deadline > now && it.deadline - now <= horizon));
       it.el.hidden = !ok;
       if (ok) counts[it.status]++;
     });
@@ -173,6 +217,8 @@
     past.hidden = counts.past === 0;
     if (terms.length && counts.past) past.open = true;
     document.getElementById('empty').hidden = counts.open + counts.tba + counts.past > 0;
+    var summary = document.getElementById('filter-summary');
+    if (summary) summary.textContent = counts.open + ' 筆待截止・' + counts.tba + ' 筆期限待公布・' + counts.past + ' 筆已截止';
   }
 
   // Share / permalink -----------------------------------------------------
@@ -184,21 +230,20 @@
     var url = location.href.split('#')[0] + '#' + card.id;
     history.replaceState(null, '', '#' + card.id);
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      navigator.share({ title: card.getAttribute('data-title'), url: url }).catch(function () {});
+      navigator.share({ title: card.getAttribute('data-title'), url: url }).catch(function (error) {
+        if (error.name !== 'AbortError') window.copyShareText(url, a);
+      });
       return;
     }
-    var done = function () {
-      a.textContent = '已複製連結';
-      setTimeout(function () { a.textContent = '分享'; }, 1600);
-    };
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () {});
+    window.copyShareText(url, a);
   });
 
   function revealHash() {
-    var id = decodeURIComponent(location.hash.slice(1));
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
     var card = id && document.getElementById(id);
     if (!card || !card.classList.contains('card')) return;
-    if (card.hidden) { if (q) q.value = ''; active = []; chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); }); filter(); }
+    if (card.hidden) resetFilters();
     var past = document.getElementById('sec-past');
     if (past.contains(card)) past.open = true;
     card.classList.add('flash');

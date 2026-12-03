@@ -1,6 +1,15 @@
 {%- assign entries = site.data.conferences | where: "series", page.key | sort: "year" | reverse -%}
 {%- assign latest = entries | first -%}
-{%- assign page_title = page.name | append: " " | append: latest.year | append: " 報名時間、截止日與歷年時程｜台灣資安活動行事曆" -%}
+{%- for entry in entries -%}
+  {%- if entry.year == latest.year and entry.start and latest.start -%}
+    {%- assign entry_start = entry.start | date: '%s' | plus: 0 -%}
+    {%- assign latest_start = latest.start | date: '%s' | plus: 0 -%}
+    {%- if entry_start > latest_start -%}{%- assign latest = entry -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign deadline_topic = '報名時間、截止日與歷年時程' -%}
+{%- if page.category == 'conferences' -%}{%- assign deadline_topic = '研討會日期、報名與徵稿 CFP 截止' -%}{%- endif -%}
+{%- assign page_title = page.name | append: " " | append: latest.year | append: " " | append: deadline_topic | append: "｜台灣資安活動行事曆" -%}
 {%- assign page_url = site.url | append: site.baseurl | append: page.url -%}
 {%- assign home_url = site.url | append: site.baseurl | append: "/" -%}
 <!doctype html>
@@ -32,7 +41,7 @@
       <div class="wrap">
         {% include topbar.html %}
         <nav class="crumbs" aria-label="麵包屑"><a href="{{ site.baseurl }}/">所有活動</a><span aria-hidden="true">›</span><span>{{ page.name }}</span></nav>
-        <h1>{{ page.name }} 報名時間</h1>
+        <h1>{{ page.name }} {{ latest.year }}{% if page.category == 'conferences' %} 報名與徵稿{% else %} 報名時間{% endif %}</h1>
         <p class="lead">{{ page.description }}</p>
         <dl class="facts">
           {% if page.organizer %}<div><dt>主辦單位</dt><dd>{{ page.organizer }}</dd></div>{% endif %}
@@ -53,29 +62,7 @@
     <main id="list" class="wrap">
       <p class="notice" role="note">ⓘ 資訊整理自各主辦單位公開資料，僅供參考；報名前請以<b>主辦單位官方公告</b>為準。<a href="{{ site.baseurl }}/disclaimer/">免責聲明</a></p>
 
-      <section aria-labelledby="h-open">
-        <h2 id="h-open" class="section-title">報名中・即將舉行</h2>
-        <div class="list" id="list-open">
-        {%- for conf in entries -%}
-        {%- assign range_end = conf.deadline.size | minus: 1 -%}
-        {%- for i in (0..range_end) -%}
-          {% include card.html conf=conf i=i %}
-        {%- endfor -%}
-        {%- endfor -%}
-        </div>
-      </section>
-
-      <section aria-labelledby="h-tba" id="sec-tba">
-        <h2 id="h-tba" class="section-title">時程未公布 <small>依往年慣例預告，公告後更新</small></h2>
-        <div class="list" id="list-tba"></div>
-      </section>
-
-      <p class="empty" id="empty" hidden>目前沒有這個活動的資料。</p>
-
-      <details class="past" id="sec-past" open>
-        <summary><h2 class="section-title">歷年報名時程 <small id="past-count"></small></h2></summary>
-        <div class="list" id="list-past"></div>
-      </details>
+      {% include deadline-lists.html entries=entries past_open=true %}
 
       <article class="prose">
         {{ content }}

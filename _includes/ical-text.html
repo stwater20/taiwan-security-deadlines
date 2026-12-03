@@ -1,0 +1,5 @@
+{%- comment -%}RFC 5545 TEXT: normalize line endings before escaping backslash, delimiters and newlines.{%- endcomment -%}
+{%- assign text_crlf = '%0D%0A' | url_decode -%}
+{%- assign text_cr = '%0D' | url_decode -%}
+{%- assign text_lf = '%0A' | url_decode -%}
+{{- include.text | replace: text_crlf, text_lf | replace: text_cr, text_lf | replace: '\', '\\\\' | replace: ';', '\;' | replace: ',', '\,' | replace: text_lf, '\n' -}}

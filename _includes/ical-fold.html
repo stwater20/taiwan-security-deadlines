@@ -1,0 +1,14 @@
+{%- comment -%}
+RFC 5545 lines use CRLF and a leading space on continuations. Liquid has no
+UTF-8 byte-length filter: 18 Unicode characters occupy at most 72 octets,
+or 73 with the continuation space, safely below the 75-octet limit.
+{%- endcomment -%}
+{%- assign fold_crlf = '%0D%0A' | url_decode -%}
+{%- assign fold_break = '%0D%0A%20' | url_decode -%}
+{%- assign fold_chars = include.line | split: '' -%}
+{%- for char in fold_chars -%}
+{{- char -}}
+{%- assign fold_position = forloop.index | modulo: 18 -%}
+{%- if fold_position == 0 and forloop.last == false -%}{{- fold_break -}}{%- endif -%}
+{%- endfor -%}
+{{- fold_crlf -}}

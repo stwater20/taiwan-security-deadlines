@@ -1,4 +1,5 @@
 ---
 layout: null
+sitemap: false
 ---
-{% assign conferences = site.data.conferences | where_exp: "conf", "conf.tags contains 'ONSITE'" %}{% include ical.ics conferences=conferences calname="台灣資安活動截止日（實體）" %}
+{%- assign conferences = site.data.conferences | where_exp: "conf", "conf.tags contains 'ONSITE'" -%}{%- include ical.ics conferences=conferences calname="台灣資安活動截止日（實體）" -%}

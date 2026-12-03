@@ -1,0 +1,28 @@
+name: 推薦資安活動
+description: 提供官方公告，推薦收錄競賽、營隊、研討會與課程
+title: "[活動推薦] "
+body:
+  - type: input
+    id: event-name
+    attributes:
+      label: 活動名稱與年份
+    validations:
+      required: true
+  - type: input
+    id: official-url
+    attributes:
+      label: 官方公告或報名網址
+    validations:
+      required: true
+  - type: textarea
+    id: schedule
+    attributes:
+      label: 活動日期與截止時間
+      description: 請區分報名、徵稿、作答繳交期限並註明時區；未公布請填 TBA。
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 地點、對象、費用與補充資訊
+      description: 請勿填入參加者個資；僅提供可公開的官方活動資訊。
