@@ -5,6 +5,11 @@
   "url": {{ include.conf.link | jsonify }},
   "startDate": "{{ include.conf.start | date: '%Y-%m-%d' }}",
   "endDate": "{{ include.conf.end | default: include.conf.start | date: '%Y-%m-%d' }}",
+  {%- assign event_series = site.series | where: "key", include.conf.series | first -%}
+  {%- assign event_host = include.conf.organizer | default: event_series.organizer -%}
+  {% if event_host and event_host != empty %}
+  "organizer": { "@type": "Organization", "name": {{ event_host | jsonify }} },
+  {% endif %}
   "eventStatus": "https://schema.org/EventScheduled",
   {%- assign onsite = false -%}{%- if include.conf.tags contains "ONSITE" -%}{%- assign onsite = true -%}{%- endif -%}
   {%- assign online = false -%}{%- if include.conf.tags contains "ONLINE" -%}{%- assign online = true -%}{%- endif -%}
