@@ -2,22 +2,103 @@
 # 新增／更新活動請見 README「如何貢獻」。
 # series 對應 _series/ 底下的活動介紹頁（選填）。
 # start / end（YYYY-MM-DD）為選填，有填會用來顯示活動日期並產生 Google 活動結構化資料。
+# sessions 為選填：活動分段舉行時列出各段起訖日與名稱，讓「即將舉行」與月曆只標示實際日期。
 # 報名時間尚未公布的活動，deadline 請填 "TBA"。
+
+- name: DEVCORE 實習生計畫（第十一屆）
+  series: devcore-internship
+  year: 2027
+  date: 實習期間 2027 年 3 月至 7 月底
+  description: 戴夫寇爾以紅隊演練為主軸的實習計畫，分為「紅隊常用技巧研究」與「紅隊未知技能研究與開發」兩個方向，預計招收 2–4 名。每週工作兩天，月薪 NT$18,000，另補助部分交通費。
+  comment: 限大專院校大三（含）以上學生。報名需附履歷與簡答題 Write-up，1/14 前通知書審結果，2/3 前回應面試結果
+  source: https://devco.re/blog/2026/12/15/11th-internship-program-recruit/
+  verified: 2026-12-22
+  link: https://devco.re/blog/2026/12/15/11th-internship-program-recruit/
+  deadline:
+    - "2027-01-10 23:59"
+  timezone: Asia/Taipei
+  place: Taipei, Taiwan
+  tags: [EDU, ONSITE]
+
+- name: SCAICT 聯合寒訓｜Web 攻防冬令營
+  series: scaict-winter-camp
+  year: 2027
+  date: 1/21–1/24
+  start: 2027-01-21
+  end: 2027-01-24
+  description: 中部高中電資社團聯合會議主辦的四天三夜高中生資安營隊，於國立中興大學學習 Linux、Web Security、DevOps 與 Log 鑑識，並分隊進行 Attack & Defense 攻防競賽。
+  comment: 以高中生為主，初學者可報名。學員票 NT$4,999，含住宿、餐食、場地與保險；早鳥票已於 12/20 截止
+  source: https://wc.scaict.org/
+  verified: 2026-12-22
+  link: https://wc.scaict.org/
+  deadline:
+    - "2027-01-10 23:59"
+  timezone: Asia/Taipei
+  place: Taichung, Taiwan
+  tags: [EDU, ONSITE]
+
+- name: SITCON 學生計算機年會 會眾索票
+  series: sitcon
+  year: 2027
+  date: 年會 3/13
+  description: SITCON 2027 的入場票依身分分開申請：經濟上需要支持的學生、偏鄉離島與港澳海外學生、開源貢獻者，以及開放所有人索取的一般票。
+  comment: 開源築夢計畫另有交通與住宿補助。一般票分兩波，第一波 1/30 開放、第二波 2/14 開放，名額有限
+  deadline_labels: [開源築夢計畫申請截止, 遠道而來票・開源貢獻票申請截止, 一般票第一波索票截止, 一般票第二波索票截止]
+  source: https://sitcon.org/2027/cfp/
+  verified: 2026-12-22
+  link: https://sitcon.org/2027/cfp/
+  deadline:
+    - "2027-01-03 23:59"
+    - "2027-01-17 23:59"
+    - "2027-02-12 23:59"
+    - "2027-02-28 23:59"
+  timezone: Asia/Taipei
+  place: Taipei, Taiwan
+  tags: [EDU, ONSITE]
+
+- name: iPAS 資訊安全工程師能力鑑定
+  series: ipas-ise
+  year: 2027
+  date: 2027 年考試日期待公布
+  description: 經濟部產業發展署主辦的資安證照考試，分初級與中級，每年各舉行兩次，合格者由經濟部核發能力鑑定證書。
+  comment: 116 年度簡章截至 2026/12/22 尚未公告。上一年度簡章於 12/24 公告、1/1 開放報名，建議年底起留意官網
+  source: https://www.ipas.org.tw/ISE
+  verified: 2026-12-22
+  link: https://www.ipas.org.tw/ISE
+  deadline:
+    - "TBA"
+  timezone: Asia/Taipei
+  place: Taiwan
+  tags: [EDU, ONSITE]
+
+- name: GiCS 科技女婕思（資安闖天關）
+  series: gics
+  year: 2027
+  date: 2027 年，日期待公布
+  description: 專為高中職與大專校院女學生舉辦的競賽，分為 CTF 解題形式的「資安闖天關」與「創意發想賽」，每隊 3–5 人線上報名。
+  comment: 2027 年活動尚未查到公告。2024 至 2026 年皆於 3/31 截止報名
+  verified: 2026-12-22
+  link: https://gics.tw/
+  deadline:
+    - "TBA"
+  timezone: Asia/Taipei
+  place: Taiwan
+  tags: [EDU, ONLINE, ONSITE]
 
 - name: TWISA CIX 交流會-03｜AI 數位靶場、超合成資料與未來防禦
   series: cix
   year: 2026
-  date: Dec 18 17:00 - 18:30
+  date: 12/18 17:00–18:30
   start: 2026-12-18
   end: 2026-12-18
   description: 台灣資訊安全協會主辦的線上技術交流，由陳志誠 Terry Chen 分享 AI 自動化攻擊、數位靶場與防禦驗證，透過 Google Meet 進行。
-  comment: 活動時間為 12/18 17:00–18:30（台北時間）；採報名審核制，通過後以電子郵件通知會議連結。官方未公告報名截止時間，請提早至官網報名
-  deadline_labels: [報名截止]
+  comment: 已於 12/18 17:00–18:30 舉行，活動回顧請見官網；下一場交流會日期尚未公布
+  deadline_labels: [活動開始]
   source: https://www.twisa.org/events/
-  verified: 2026-12-03
+  verified: 2026-12-22
   link: https://cix.twisa.org/cix-03
   deadline:
-    - "TBA"
+    - "2026-12-18 17:00"
   timezone: Asia/Taipei
   place: Online
   tags: [EDU, ONLINE]
@@ -25,13 +106,16 @@
 - name: TeamT5 Security Camp 資安培訓營
   series: teamt5-camp
   year: 2027
-  date: Jan 19 - Jan 22、Jan 29
+  date: 1/19–1/22、1/29
   start: 2027-01-19
   end: 2027-01-29
+  sessions:
+    - { start: 2027-01-19, end: 2027-01-22 }
+    - { start: 2027-01-29, end: 2027-01-29 }
   description: 資安公司 TeamT5 杜浦數位安全舉辦的第七屆免費資安培訓營，對象為具資安基礎的國內大專院校與碩士在學生，需先索取並繳交入營題目作答。課程免費、提供午餐，需繳 NT$1,000 保證金（全勤或請假不超過一天可退還）。
-  comment: 入營作答已於 11/30 截止（官網未註明時間，以 23:59 作為本站提醒時間）；12/18 寄發錄取通知、2027/1/1 寄發備取通知
+  comment: 入營作答已於 11/30 截止（官網未註明時間，以 23:59 作為本站提醒時間）；依官網時程，12/18 寄出錄取通知、2027/1/1 寄出備取通知
   deadline_labels: [入營作答繳交截止]
-  verified: 2026-12-03
+  verified: 2026-12-22
   link: https://teamt5.org/tw/events/teamt5-security-camp-2027-info
   deadline:
     - "2026-11-30 23:59"
@@ -44,8 +128,8 @@
   year: 2027
   date: 2027 年，日期待公布
   description: 由 SCINT 北臺灣學生資訊社群、SCAICT 中部高中電資社團聯合會議與 SCIST 南臺灣學生資訊社群共同主辦的高中職資安競賽，推廣資訊安全教育與實作交流。第四屆參賽規則與時程待官方公布。
-  comment: 2027 第四屆官網已上線，截至 2026/12/3 尚未公布報名與比賽日期
-  verified: 2026-12-03
+  comment: 2027 第四屆官網已上線，截至 2026/12/22 尚未公布報名與比賽日期
+  verified: 2026-12-22
   link: https://thjcc.org/
   deadline:
     - "TBA"
@@ -56,7 +140,7 @@
 - name: HITCON Cyber Range × CTF 探索日
   series: hitcon
   year: 2026
-  date: Nov 7 - Nov 8
+  date: 11/7–11/8
   start: 2026-11-07
   end: 2026-11-08
   description: 台灣駭客協會主辦，與 HITCON CTF 2026 決賽同場舉行的兩日實體活動，涵蓋企業紅藍隊實務、CSIRT/PSIRT 與職涯分享、學生社群攤位、企業徵才媒合、Mini Range 現場挑戰（需自備筆電）與一對一職涯諮詢。免費入場。
@@ -74,12 +158,15 @@
   date: 初賽 2026/12/19–12/21、決賽 2027/01/16–01/17
   start: 2026-12-19
   end: 2027-01-17
+  sessions:
+    - { start: 2026-12-19, end: 2026-12-21, label: 初賽 }
+    - { start: 2027-01-16, end: 2027-01-17, label: 決賽 }
   description: 教育部跨領域資通訊安全人才培育計畫主辦的學生資安搶旗競賽，每隊 4 人且每位隊員皆須填寫報名表並附學生資格證明。初賽於線上舉行，決賽於板橋中華電信學院進行。
-  comment: 報名 11/11 09:00 至 12/7 17:00；初賽依官網時程區為 12/19–12/21，另段文字寫 12/22，請以主辦最新通知確認；決賽 2027/1/16–1/17
-  verified: 2026-12-03
+  comment: 官網目前公告的報名截止為 12/9 17:00；初賽 12/19 09:00 至 12/21 17:00，12/31 前通知決賽錄取，決賽 2027/1/16–1/17
+  verified: 2026-12-22
   link: https://ais3.org/eof/
   deadline:
-    - "2026-12-07 17:00"
+    - "2026-12-09 17:00"
   timezone: Asia/Taipei
   place: Taiwan
   tags: [EDU, ONLINE, ONSITE]
@@ -87,7 +174,7 @@
 - name: 全國技能競賽（第57屆）網路安全職類
   series: skills-competition
   year: 2027
-  date: 分區賽青年組 Mar 25 - Mar 27
+  date: 分區賽青年組 3/25–3/27
   start: 2027-03-25
   end: 2027-03-27
   description: 勞動部勞動力發展署技能檢定中心主辦，青年組設有「網路安全」職類。第57屆分區技能競賽 116 年 3 月分區舉行，青少年組 3/22–3/24、青年組 3/25–3/27，優勝者晉級全國賽並爭取國手資格。
@@ -107,7 +194,8 @@
   year: 2027
   date: 2027 年 7–8 月（預估）
   description: 教育部資安人才培育計畫的暑期密集課程，需先通過 Pre-exam 線上甄選。
-  comment: 尚未公告。往年約 5 月舉行 Pre-exam、5 月底截止甄選報名，公告後更新
+  comment: 截至 2026/12/22 尚未公告。往年約 5 月舉行 Pre-exam、5 月底截止甄選報名，公告後更新
+  verified: 2026-12-22
   link: https://ais3.org/
   deadline:
     - "TBA"
@@ -120,7 +208,8 @@
   year: 2027
   date: 2027 年 5 月（預估，與 AIS3 Pre-exam 同時舉行）
   description: 專為新手設計的初階 CTF 競賽，與 AIS3 Pre-exam 同場辦理，適合第一次參加資安競賽的學生。
-  comment: 尚未公告。往年約 4 月中下旬截止報名，公告後更新
+  comment: 截至 2026/12/22 尚未公告。往年約 4 月中下旬截止報名，公告後更新
+  verified: 2026-12-22
   link: https://ais3.org/mfctf/
   deadline:
     - "TBA"
@@ -131,15 +220,15 @@
 - name: SITCON 學生計算機年會
   series: sitcon
   year: 2027
-  date: Mar 13
+  date: 3/13
   start: 2027-03-13
   end: 2027-03-13
   description: 由學生自發籌辦的計算機年會，議程涵蓋資安、開源與各類技術主題，2027 年會於中央研究院人文社會科學館舉行。
-  comment: 早鳥投稿已於 11/29 截止；一般議程、開放式議程與 Demo 展的投稿及稿件修改至 2027/1/15 23:59，非會眾索票期限
+  comment: 早鳥投稿已於 11/29 截止；一般議程、開放式議程與 Demo 展的投稿及稿件修改至 2027/1/15 23:59。會眾索票期限另列
   deadline_labels: [早鳥徵稿截止, 正式徵稿截止]
   deadline_kind: cfp
   source: https://sitcon.org/2027/cfp/
-  verified: 2026-12-03
+  verified: 2026-12-22
   link: https://sitcon.org/2027/cfp/
   deadline:
     - "2026-11-29 23:59"
@@ -151,16 +240,16 @@
 - name: CYBERSEC 臺灣資安大會
   series: cybersec
   year: 2027
-  date: May 4 - May 6
+  date: 5/4–5/6
   start: 2027-05-04
   end: 2027-05-06
   description: 由 iThome 主辦的 CYBERSEC 2027 臺灣資安大會，於南港展覽館 2 館舉行，為亞洲規模最大的資安會議與展覽之一。
-  comment: 議程徵稿已於 11/30 截止（官方未註明時間，以 23:59 作為本站提醒時間）；非會眾報名截止。大會 2027/5/4–5/6 於南港展覽館 2 館舉行
+  comment: 議程徵稿已於 11/30 截止（官方未註明時間，以 23:59 作為本站提醒時間）。會眾可先在官網「搶先登記」接收大會動態，正式報名時間以官網公告為準
   deadline_labels: [議程徵稿截止]
   deadline_kind: cfp
   source: https://cybersec.ithome.com.tw/2027/CFP
-  verified: 2026-12-03
-  link: https://cybersec.ithome.com.tw/2027/CFP
+  verified: 2026-12-22
+  link: https://cybersec.ithome.com.tw/2027/
   deadline:
     - "2026-11-30 23:59"
   timezone: Asia/Taipei
@@ -170,11 +259,11 @@
 - name: 資安技能金盾獎（第21屆）
   series: golden-shield
   year: 2026
-  date: 初賽 Oct 17、決賽 Nov 27
+  date: 初賽 10/17、決賽 11/27
   start: 2026-10-17
   end: 2026-11-27
   description: 數位發展部資通安全署主辦的 115 年度資安技能金盾獎競賽，分高中職組與大專院校組，為國內歷史最悠久的學生資安競賽之一。
-  comment: 報名已截止；原列決賽日期為 11/27，最新賽程與結果請查主辦單位公告
+  comment: 決賽獲獎隊伍已於 11/30 公告於官網；下一屆時程尚未公布
   link: https://csc.nics.nat.gov.tw/
   deadline:
     - "2026-09-30 17:00"
@@ -185,7 +274,7 @@
 - name: 臺灣好厲駭 (TaiwanHolyHigh)
   series: taiwan-holyhigh
   year: 2026
-  date: Sep 2026 - Aug 2027
+  date: 2026/9–2027/8
   start: 2026-09-01
   end: 2027-08-31
   description: 教育部115年度跨領域資通安全人才培育計畫，第十一屆臺灣好厲駭「資安實務導師(Mentor)制度」培訓學員徵選，培訓期程為115年9月至116年8月，結合業界與學界師資以師徒制傳授資安實務技術與競賽經驗。
@@ -199,7 +288,7 @@
 - name: HITCON
   series: hitcon
   year: 2026
-  date: Aug 21 - Aug 22
+  date: 8/21–8/22
   start: 2026-08-21
   end: 2026-08-22
   description: 台灣駭客年會 HITCON 2026「When AI Acts：Hacking the Age of Agentic Systems」，聚焦 AI Agent 時代的攻防議題。
@@ -214,7 +303,7 @@
 - name: AIS3 新型態資安暑期課程
   series: ais3
   year: 2026
-  date: Jul 20 - Jul 26
+  date: 7/20–7/26
   start: 2026-07-20
   end: 2026-07-26
   description: 教育部跨領域資通訊安全人才培育計畫邀請具資安實務與國際資安競賽實戰經驗之國內外專家學者授課，115年7月20日至7月26日於國立陽明交通大學舉行。
@@ -230,7 +319,7 @@
 - name: AIS3 Junior 新型態高中職資安課程
   series: ais3-junior
   year: 2026
-  date: Aug 4 - Aug 7
+  date: 8/4–8/7
   start: 2026-08-04
   end: 2026-08-07
   description: 針對高中職生設計資安基礎實作演練課程與遊戲式資安體驗課程，8月4日至8月7日於國立清華大學台達館上課，8月13日線上專題報告。
@@ -244,7 +333,7 @@
 - name: 初階資安攻防演練(AIS3 MyFirstCTF)
   series: myfirstctf
   year: 2026
-  date: May 16 09:30 - May 16 17:30
+  date: 5/16 09:30–5/16 17:30
   start: 2026-05-16
   end: 2026-05-16
   description: 為啟發本國學生對資安學習的興趣，教育部跨領域資通訊安全人才培育計畫舉辦初階資安攻防演練(AIS3 MyFirstCTF)，競賽於國立陽明交通大學工程三館舉行，與 AIS3 2026 Pre-Exam 共同辦理。
@@ -258,7 +347,7 @@
 - name: CYBERSEC 臺灣資安大會
   series: cybersec
   year: 2026
-  date: May 5 - May 7
+  date: 5/5–5/7
   start: 2026-05-05
   end: 2026-05-07
   description: 由 iThome 主辦的 CYBERSEC 2026 臺灣資安大會，以「RESILIENT FUTURE」為主題，於南港展覽館 2 館舉行，涵蓋 300+ 場專業演說與 400+ 資安品牌展覽。
@@ -272,7 +361,7 @@
 - name: 全國技能競賽（第56屆）網路安全職類
   series: skills-competition
   year: 2026
-  date: 分區賽 Mar 23 - Mar 28
+  date: 分區賽 3/23–3/28
   start: 2026-03-23
   end: 2026-03-28
   description: 勞動部勞動力發展署技能檢定中心主辦，第56屆分區技能競賽於北、中、南三區舉行，全國賽於 7 月底在南港展覽館舉行。
@@ -287,7 +376,7 @@
 - name: AIS3 EOF CTF
   series: ais3-eof-ctf
   year: 2026
-  date: 初賽 Dec 20 - Dec 22 2025、決賽 Jan 31 - Feb 1
+  date: 初賽 12/20–12/22 2025、決賽 1/31–2/1
   start: 2025-12-20
   end: 2026-02-01
   description: 教育部跨領域資通訊安全人才培育計畫主辦的 AIS3 EOF 資安搶旗競賽，初賽線上舉行，決賽於臺中舉行。
@@ -301,7 +390,7 @@
 - name: AIS3 Pre-exam
   series: ais3
   year: 2025
-  date: May 24 - May 26
+  date: 5/24–5/26
   start: 2025-05-24
   end: 2025-05-26
   description: AIS3 新型態資安暑期課程甄選用的線上資安搶旗競賽（Pre-exam）。
@@ -315,7 +404,7 @@
 - name: CYBERSEC 臺灣資安大會
   series: cybersec
   year: 2025
-  date: Apr 15 - Apr 17
+  date: 4/15–4/17
   start: 2025-04-15
   end: 2025-04-17
   description: 由 iThome 主辦的 CYBERSEC 2025 臺灣資安大會，是亞洲最具指標性的資安會議與交流平台，吸引國內外資安領袖、企業及專業人士齊聚。
@@ -329,7 +418,7 @@
 - name: 臺灣好厲駭 (TaiwanHolyHigh)
   series: taiwan-holyhigh
   year: 2024
-  date: Aug 19 2024 - Jul 31 2025
+  date: 8/19 2024–7/31 2025
   start: 2024-08-19
   end: 2025-07-31
   description: 教育部先進資通安全實務人才培育計畫 第九屆臺灣好厲駭徵選活動。
@@ -343,7 +432,7 @@
 - name: AIS3 新型態資安暑期課程
   series: ais3
   year: 2024
-  date: Jul 29 - Aug 4
+  date: 7/29–8/4
   start: 2024-07-29
   end: 2024-08-04
   description: 邀請具資安實務與國際資安競賽實戰經驗之國內外專家學者進行授課，透過資訊安全實務(或實戰)之經驗分享與演練，提升本課程學員之資安實務的能力與深度。
@@ -357,7 +446,7 @@
 - name: AIS3 Junior 新型態高中職資安課程
   series: ais3-junior
   year: 2024
-  date: Aug 15 - Aug 18
+  date: 8/15–8/18
   start: 2024-08-15
   end: 2024-08-18
   description: 針對高中職生設計資安基礎實作演練課程、遊戲式資安體驗課程與資安攻防演練競賽，促進高中職生對資安學習的興趣，發掘與培養資安潛力人才。
@@ -371,7 +460,7 @@
 - name: 初階資安攻防演練(AIS3 MyFirstCTF)
   series: myfirstctf
   year: 2024
-  date: May 25 09:30 - May 25 17:30
+  date: 5/25 09:30–5/25 17:30
   start: 2024-05-25
   end: 2024-05-25
   description: 為啟發本國學生對資安學習的興趣，教育部先進資通安全實務人才培育計畫舉辦初階資安攻防演練(AIS3 MyFirstCTF)。透過CTF 競賽模式，期能鼓舞學生對資通訊安全的學習熱情，引導資安學習方向與目標。
@@ -385,7 +474,7 @@
 - name: CTF種子培訓工作坊
   organizer: 國家資通安全研究院
   year: 2024
-  date: Jul 10
+  date: 7/10
   start: 2024-07-10
   end: 2024-07-10
   description: 資安院為擴大培育資安人才舉辦「CTF種子培訓工作坊」，鼓勵更多年輕學子踏入資安領域。
@@ -399,7 +488,7 @@
 - name: 全國技能競賽（第54屆）
   series: skills-competition
   year: 2024
-  date: Jul 17 - Jul 21
+  date: 7/17–7/21
   start: 2024-07-17
   end: 2024-07-21
   description: 第54屆分區技能競賽於112年11月13日開始報名。
@@ -413,7 +502,7 @@
 - name: THJCC CTF 臺灣高中職聯合資安競賽（夏季賽）
   series: thjcc
   year: 2026
-  date: Aug 15 - Aug 16
+  date: 8/15–8/16
   start: 2026-08-15
   end: 2026-08-16
   description: THJCC CTF 2026 夏季賽，免費線上 Jeopardy 形式 CTF，主要對象為台灣高中職學生。
@@ -428,7 +517,7 @@
 - name: THJCC CTF 臺灣高中職聯合資安競賽
   series: thjcc
   year: 2026
-  date: Feb 21 - Feb 22
+  date: 2/21–2/22
   start: 2026-02-21
   end: 2026-02-22
   description: THJCC CTF 2026，由高中生資訊社群 SCINT、SCIST 舉辦的新手友善線上 CTF，限台灣高中職學生競獎，所有參賽者皆可獲得參賽證明。
@@ -438,3 +527,64 @@
   timezone: Asia/Taipei
   place: Online
   tags: [EDU, ONLINE]
+
+- name: DEVCORE 全國資訊安全獎學金
+  series: devcore-scholarship
+  year: 2026
+  date: 11/2 公布審查結果
+  description: 戴夫寇爾提供全國大專院校學生申請的資安獎學金，擇優選取 10 名，每名 NT$20,000。
+  comment: 2026/9/7 至 10/11 收件（公告未註明截止時刻，以 23:59 作為本站提醒時間）
+  source: https://devco.re/blog/2026/09/07/2026-devcore-cybersecurity-scholarship-application-opens/
+  deadline_labels: [申請截止]
+  link: https://devco.re/blog/2026/09/07/2026-devcore-cybersecurity-scholarship-application-opens/
+  deadline:
+    - "2026-10-11 23:59"
+  timezone: Asia/Taipei
+  place: Taiwan
+  tags: [EDU]
+
+- name: DEVCORE 實習生計畫（第十屆）
+  series: devcore-internship
+  year: 2026
+  date: 實習期間 2026 年 9 月至 2027 年 1 月底
+  description: 戴夫寇爾以紅隊演練為主軸的實習計畫，招收 2–4 名大三以上學生。
+  comment: 2026/7/8 至 7/23 報名
+  link: https://devco.re/blog/2026/07/08/10th-internship-program-recruit/
+  deadline:
+    - "2026-07-23 23:59"
+  timezone: Asia/Taipei
+  place: Taipei, Taiwan
+  tags: [EDU, ONSITE]
+
+- name: iPAS 資訊安全工程師能力鑑定
+  series: ipas-ise
+  year: 2026
+  date: 中級 4/11、8/22；初級 5/23、10/31
+  description: 115 年度初級與中級資訊安全工程師考試，於雙北、台中、高雄舉行，各級別報名限額 2,000 人。
+  comment: 簡章僅列截止日期，以 23:59 作為本站時間；報名與繳費皆須於期限內完成
+  deadline_labels: [中級第一次報名截止, 初級第一次報名截止, 中級第二次報名截止, 初級第二次報名截止]
+  link: https://ipd.nat.gov.tw/ipas/certification/ISE/exam-info
+  deadline:
+    - "2026-03-10 23:59"
+    - "2026-04-10 23:59"
+    - "2026-07-10 23:59"
+    - "2026-09-20 23:59"
+  timezone: Asia/Taipei
+  place: Taiwan
+  tags: [EDU, ONSITE]
+
+- name: GiCS 科技女婕思（第6屆）
+  series: gics
+  year: 2026
+  date: 決賽 5/30
+  start: 2026-05-30
+  end: 2026-05-30
+  description: 高中職與大專校院女學生競賽，分「資安闖天關」與「創意發想賽」，該屆報名人數突破 4,300 人。
+  comment: 2026/3/8 至 3/31 線上組隊報名
+  source: https://www.nchc.org.tw/Message/MessageView/4997?mid=46&page=1
+  link: https://gics.tw/
+  deadline:
+    - "2026-03-31 23:59"
+  timezone: Asia/Taipei
+  place: Taiwan
+  tags: [EDU, ONSITE]

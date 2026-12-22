@@ -65,21 +65,16 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
   <body>
     <a class="skip" href="#list">跳到活動列表</a>
 
-    <header class="hero">
+    <header class="hero hero-home">
       <div class="wrap">
         {% include topbar.html %}
 
-        <h1>台灣資安活動・研討會<br class="br-sm">報名與徵稿截止總整理</h1>
+        <div class="hero-grid">
+        <div class="hero-copy">
+        <h1>台灣資安活動・研討會<br>報名與徵稿截止總整理</h1>
         <p class="lead">
-          {{ y1 }}–{{ y2 }} 台灣資安競賽、CTF 比賽、資安課程與營隊、資安研討會的報名時間與截止倒數：
-          AIS3、臺灣好厲駭、金盾獎、HITCON、CYBERSEC、MyFirstCTF、全國技能競賽……一頁看完、一鍵訂閱行事曆。
+          {{ y1 }}–{{ y2 }} 台灣資安競賽、CTF 比賽、營隊課程、研討會、實習獎學金與證照考試的截止倒數。一頁看完，訂閱後自動同步到你的行事曆。
         </p>
-
-        <div class="stats" aria-live="polite">
-          <div class="stat"><b id="stat-open">–</b><span>筆報名・徵稿待截止</span></div>
-          <div class="stat"><b id="stat-next">–</b><span id="stat-next-label">最近截止</span></div>
-          <div class="stat"><b>{{ site.data.conferences.size }}</b><span>筆收錄活動</span></div>
-        </div>
 
         <div class="subscribe">
           <a class="btn btn-primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2F{{ site.domain }}%2Fical%2Fdeadlines-all.ical">
@@ -93,38 +88,67 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
             <a href="{{ site.baseurl }}/ical/deadlines-online.ical">線上</a>
           </span>
         </div>
+        </div>
+        {% include next-deadlines.html %}
+        </div>
       </div>
     </header>
 
     <main id="list" class="wrap">
-      <nav class="discovery-grid" aria-label="選擇你的下一步">
-        <a href="{{ site.baseurl }}/getting-started/"><b>第一次接觸資安？</b><span>從 CTF、營隊或年會找到起點</span></a>
-        <a href="{{ site.baseurl }}/conferences/"><b>準備分享研究成果</b><span>查看研討會與議程徵稿期限</span></a>
-        <a href="{{ site.baseurl }}/share/"><b>讓更多人找到活動</b><span>分享行事曆・推薦活動收錄</span></a>
-      </nav>
       <div class="toolbar" role="search">
         <label class="search">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-          <input id="q" type="search" placeholder="搜尋活動，例如 AIS3、CTF、HITCON" autocomplete="off" aria-label="搜尋活動">
+          <input id="q" type="search" placeholder="搜尋 AIS3、SITCON、iPAS…" autocomplete="off" aria-label="搜尋活動">
         </label>
-        <div class="chips" role="group" aria-label="篩選">
-          {% for type in site.data.types %}
-          <button type="button" class="chip" data-tag="{{ type.tag }}" aria-pressed="false">{{ type.name }}</button>
+        <div class="chips" role="group" aria-label="篩選活動類型與形式">
+          {% for c in site.data.categories %}
+          <button type="button" class="chip" data-tag="{{ c.key }}" data-group="category" aria-pressed="false">{{ c.name }}</button>
           {% endfor %}
+          {% for type in site.data.types %}{% unless type.tag == 'EDU' %}
+          <button type="button" class="chip" data-tag="{{ type.tag }}" aria-pressed="false">{{ type.name }}</button>
+          {% endunless %}{% endfor %}
+          <button type="button" class="chip-fav" id="only-fav" aria-pressed="false">只看收藏</button>
         </div>
       </div>
 
       <noscript><p class="notice">以下活動已依建置時的期限分類；啟用 JavaScript 可使用即時倒數、搜尋與分享篩選。</p></noscript>
       <div class="filter-options">
-        <label>截止範圍 <select id="deadline-window"><option value="all">全部時程</option><option value="7">7 天內截止</option><option value="30">30 天內截止</option></select></label>
-        <label>期限類型 <select id="deadline-kind"><option value="all">所有類型</option><option value="cfp">議程徵稿 CFP</option></select></label>
-        <button class="btn btn-sm" type="button" id="reset-filters">重設篩選</button>
+        <div class="view-switch" id="view-switch" role="group" aria-label="顯示方式" hidden>
+          <button type="button" data-view="list" aria-pressed="true">列表</button>
+          <button type="button" data-view="calendar" aria-pressed="false">月曆</button>
+        </div>
+        <label><span class="sr">截止範圍</span><select id="deadline-window"><option value="all">全部時程</option><option value="7">7 天內截止</option><option value="30">30 天內截止</option></select></label>
+        <label><span class="sr">期限類型</span><select id="deadline-kind"><option value="all">所有期限</option><option value="registration">報名・申請</option><option value="cfp">議程徵稿 CFP</option></select></label>
+        <button class="btn btn-sm" type="button" id="reset-filters">重設</button>
         <button class="btn btn-sm" type="button" id="share-filters">分享這組篩選</button>
+        <p id="filter-summary" class="filter-summary" role="status"></p>
       </div>
-      <p id="filter-summary" class="filter-summary" role="status"></p>
-      <p class="notice" role="note">ⓘ 資訊整理自各主辦單位公開資料，僅供參考；報名前請以<b>主辦單位官方公告</b>為準。<a href="{{ site.baseurl }}/disclaimer/">免責聲明</a></p>
 
+      <section id="calendar" class="calendar" aria-labelledby="cal-title" hidden>
+        <div class="cal-head">
+          <h2 id="cal-title" aria-live="polite"></h2>
+          <button type="button" class="btn btn-sm" id="cal-prev" aria-label="上個月">‹</button>
+          <button type="button" class="btn btn-sm" id="cal-today">本月</button>
+          <button type="button" class="btn btn-sm" id="cal-next" aria-label="下個月">›</button>
+        </div>
+        <div class="cal-week" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+        <ol class="cal-grid" id="cal-grid"></ol>
+        <p class="cal-legend"><span class="k-deadline">截止</span><span class="k-event">活動</span>依台北時間顯示</p>
+        <ul class="cal-agenda" id="cal-agenda"></ul>
+      </section>
+
+      <div id="list-view">
       {% include deadline-lists.html entries=site.data.conferences series_links=true %}
+      </div>
+      <p class="notice" role="note">資訊整理自各主辦單位公開資料，僅供參考；報名前請以<b>主辦單位官方公告</b>為準。<a href="{{ site.baseurl }}/disclaimer/">免責聲明</a></p>
+
+      {% include upcoming.html %}
+
+      <nav class="discovery-grid" aria-label="選擇你的下一步">
+        <a href="{{ site.baseurl }}/getting-started/"><b>第一次接觸資安？</b><span>從 CTF、營隊或年會找到起點</span></a>
+        <a href="{{ site.baseurl }}/conferences/"><b>準備分享研究成果</b><span>查看研討會與議程徵稿期限</span></a>
+        <a href="{{ site.baseurl }}/share/"><b>讓更多人找到活動</b><span>分享行事曆・推薦活動收錄</span></a>
+      </nav>
 
       <section class="series-index" aria-labelledby="h-series">
         <h2 id="h-series" class="section-title">活動介紹與歷年報名時程</h2>
@@ -145,11 +169,15 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
         <div class="faq">
           <div>
             <h3>收錄哪些活動？</h3>
-            <p>以台灣的資安教育活動為主，包含 AIS3 新型態資安暑期課程、AIS3 Junior、AIS3 EOF CTF、MyFirstCTF、臺灣好厲駭、HITCON 台灣駭客年會、CYBERSEC 臺灣資安大會、資安技能金盾獎、全國技能競賽網路安全職類、THJCC 高中職 CTF、TeamT5 Security Camp、SITCON 等課程、營隊、CTF 競賽與研討會。</p>
+            <p>以台灣的資安教育活動為主，包含 AIS3 新型態資安暑期課程、AIS3 Junior、AIS3 EOF CTF、MyFirstCTF、臺灣好厲駭、HITCON 台灣駭客年會、CYBERSEC 臺灣資安大會、資安技能金盾獎、全國技能競賽網路安全職類、THJCC 高中職 CTF、TeamT5 Security Camp、SCAICT 聯合寒訓、SITCON 等課程、營隊、CTF 競賽與研討會，也追蹤 DEVCORE 實習與獎學金、iPAS 資訊安全工程師等學生常查的時程。</p>
           </div>
           <div>
             <h3>怎麼訂閱截止日？</h3>
-            <p>點上方「訂閱 Google 日曆」或「訂閱 Apple / Outlook 日曆」，之後新增的活動會自動同步到你的行事曆；也可以在每張卡片按「＋ Google 日曆」單筆加入。</p>
+            <p>點上方「訂閱 Google 日曆」或「訂閱 Apple / Outlook 日曆」，之後新增的活動會自動同步到你的行事曆；也可以在每張卡片按「加入日曆」單筆加入。</p>
+          </div>
+          <div>
+            <h3>收藏會存在哪裡？</h3>
+            <p>按卡片上的「收藏」後，可用「只看收藏」快速查看。收藏只存在你目前的瀏覽器，不會上傳，也不需要登入；清除瀏覽資料或換裝置後需要重新收藏。</p>
           </div>
           <div>
             <h3>倒數時間是哪個時區？</h3>

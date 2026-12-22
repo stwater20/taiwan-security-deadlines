@@ -3,6 +3,7 @@
 
   var DAY = 864e5;
   var STORE_KEY = (window.SITE_DOMAIN || 'tsd') + ':filters';
+  var FAV_KEY = (window.SITE_DOMAIN || 'tsd') + ':favorites';
 
   // Convert a wall-clock time ("YYYY-MM-DD HH:mm") in an IANA time zone to a Date.
   function zonedTime(raw, tz) {
@@ -48,6 +49,10 @@
   };
   if (!lists.open) return;
 
+  var favorites = [];
+  try { favorites = JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) { favorites = []; }
+  if (!Array.isArray(favorites)) favorites = [];
+
   var items = cards.map(function (el) {
     var raw = el.getAttribute('data-deadline');
     var d = raw === 'TBA' ? null : zonedTime(raw, el.getAttribute('data-tz'));
@@ -56,10 +61,22 @@
       deadline: d,
       tags: (el.getAttribute('data-tags') || '').split(/\s+/),
       kind: el.getAttribute('data-kind'),
-      text: el.textContent.replace(/\s+/g, ' ').toLowerCase(),
+      // Search the event details, not the button labels.
+      text: (el.querySelector('.card-main') || el).textContent.replace(/\s+/g, ' ').toLowerCase(),
       num: el.querySelector('.cd-num'),
       unit: el.querySelector('.cd-unit')
     };
+    var fav = el.querySelector('.fav');
+    if (fav) {
+      showFavorite(fav, favorites.indexOf(el.id) >= 0);
+      fav.addEventListener('click', function () {
+        var i = favorites.indexOf(el.id);
+        if (i >= 0) favorites.splice(i, 1); else favorites.push(el.id);
+        showFavorite(fav, i < 0);
+        try { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); } catch (e) {}
+        if (onlyFavorites) filter();
+      });
+    }
     if (d) {
       el.querySelector('.dl-time').textContent = fmtDate.format(d);
       var gcal = el.querySelector('.gcal');
@@ -75,6 +92,11 @@
     }
     return item;
   });
+
+  function showFavorite(button, on) {
+    button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    button.textContent = on ? '已收藏' : '收藏';
+  }
 
   function status(item, now) {
     if (!item.deadline) return 'tba';
@@ -99,13 +121,19 @@
       });
     });
 
+    // Homepage board: rows are rendered at build time, soonest first.
+    Array.prototype.forEach.call(document.querySelectorAll('#next-list li'), function (row) {
+      var rank = groups.open.map(function (it) { return it.el.id; }).indexOf(row.getAttribute('data-id'));
+      row.hidden = rank < 0 || rank > 3;
+    });
+
     var next = groups.open[0];
     if (!document.getElementById('stat-open')) return groups;
     document.getElementById('stat-open').textContent = groups.open.length;
     if (next) {
       var days = Math.floor((next.deadline - now) / DAY);
       document.getElementById('stat-next').textContent = days < 1 ? '今天' : days + ' 天';
-      document.getElementById('stat-next-label').textContent = '後截止：' + next.el.getAttribute('data-title');
+      document.getElementById('stat-next-label').textContent = (days < 1 ? '截止：' : '後截止：') + (next.el.getAttribute('data-name') || next.el.getAttribute('data-title'));
     } else {
       document.getElementById('stat-next').textContent = '—';
       document.getElementById('stat-next-label').textContent = '目前沒有待截止期限';
@@ -154,7 +182,7 @@
   }
   if (q && params.has('q')) q.value = params.get('q');
   if (windowSelect && ['all', '7', '30'].indexOf(params.get('window')) >= 0) windowSelect.value = params.get('window');
-  if (kindSelect && ['all', 'cfp'].indexOf(params.get('kind')) >= 0) kindSelect.value = params.get('kind');
+  if (kindSelect && ['all', 'registration', 'cfp'].indexOf(params.get('kind')) >= 0) kindSelect.value = params.get('kind');
   function syncURL() {
     if (!q) return;
     var state = new URLSearchParams();
@@ -165,6 +193,24 @@
     if (kindSelect && kindSelect.value !== 'all') state.set('kind', kindSelect.value);
     history.replaceState(null, '', location.pathname + '?' + state.toString() + location.hash);
   }
+  // Tags in the same group (event types) widen the result; everything else narrows it.
+  function matchesTags(item) {
+    var groups = {};
+    chips.forEach(function (c) {
+      var tag = c.getAttribute('data-tag');
+      if (active.indexOf(tag) < 0) return;
+      var group = c.getAttribute('data-group') || tag;
+      groups[group] = groups[group] || item.tags.indexOf(tag) >= 0;
+    });
+    return Object.keys(groups).every(function (g) { return groups[g]; });
+  }
+  var favButton = document.getElementById('only-fav');
+  var onlyFavorites = false;
+  function setOnlyFavorites(on) {
+    onlyFavorites = on;
+    if (favButton) favButton.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  if (favButton) favButton.addEventListener('click', function () { setOnlyFavorites(!onlyFavorites); filter(); });
   function changed() { syncURL(); filter(); }
   chips.forEach(function (c) {
     var tag = c.getAttribute('data-tag');
@@ -185,6 +231,7 @@
     if (windowSelect) windowSelect.value = 'all';
     if (kindSelect) kindSelect.value = 'all';
     active = [];
+    setOnlyFavorites(false);
     chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
     try { localStorage.removeItem(STORE_KEY); } catch (e) {}
     changed();
@@ -203,7 +250,8 @@
     var horizon = windowSelect && windowSelect.value !== 'all' ? +windowSelect.value * DAY : null;
     var now = Date.now();
     items.forEach(function (it) {
-      var ok = active.every(function (t) { return it.tags.indexOf(t) >= 0; }) &&
+      var ok = matchesTags(it) &&
+        (!onlyFavorites || favorites.indexOf(it.el.id) >= 0) &&
         terms.every(function (t) { return it.text.indexOf(t) >= 0; }) &&
         (!kindSelect || kindSelect.value === 'all' || it.kind === kindSelect.value) &&
         (!horizon || (it.deadline && it.deadline > now && it.deadline - now <= horizon));
@@ -216,9 +264,14 @@
     var past = document.getElementById('sec-past');
     past.hidden = counts.past === 0;
     if (terms.length && counts.past) past.open = true;
+    if (onlyFavorites && counts.past) past.open = true;
+    document.getElementById('empty').textContent = onlyFavorites && !favorites.length
+      ? '還沒有收藏。按活動上的「收藏」，就能在這裡集中查看。'
+      : '沒有符合條件的活動。可重設篩選，或查看其他日期與類型。';
     document.getElementById('empty').hidden = counts.open + counts.tba + counts.past > 0;
     var summary = document.getElementById('filter-summary');
     if (summary) summary.textContent = counts.open + ' 筆待截止・' + counts.tba + ' 筆期限待公布・' + counts.past + ' 筆已截止';
+    if (window.onDeadlinesFiltered) window.onDeadlinesFiltered();
   }
 
   // Share / permalink -----------------------------------------------------

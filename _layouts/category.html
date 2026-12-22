@@ -60,7 +60,7 @@
     </header>
 
     <main id="list" class="wrap">
-      <p class="notice" role="note">ⓘ 資訊整理自各主辦單位公開資料，僅供參考；報名前請以<b>主辦單位官方公告</b>為準。<a href="{{ site.baseurl }}/disclaimer/">免責聲明</a></p>
+      <p class="notice" role="note">資訊整理自各主辦單位公開資料，僅供參考；報名前請以<b>主辦單位官方公告</b>為準。<a href="{{ site.baseurl }}/disclaimer/">免責聲明</a></p>
 
       {%- assign category_entries = site.data.conferences | where_exp: "event", "keys contains event.series" -%}
       {% include deadline-lists.html entries=category_entries series_links=true %}

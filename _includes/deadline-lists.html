@@ -18,11 +18,11 @@
   {%- endfor -%}
 {%- endfor -%}
 <section aria-labelledby="h-open"{% if open_cards == '' %} hidden{% endif %}>
-  <h2 id="h-open" class="section-title">報名・徵稿中・即將舉行</h2>
+  <h2 id="h-open" class="section-title">即將截止</h2>
   <div class="list" id="list-open">{{ open_cards }}</div>
 </section>
 <section aria-labelledby="h-tba" id="sec-tba"{% if tba_cards == '' %} hidden{% endif %}>
-  <h2 id="h-tba" class="section-title">截止時間待公布 <small>活動日期與報名方式請見官方公告</small></h2>
+  <h2 id="h-tba" class="section-title">期限待公布 <small>官方尚未公告，公布後更新</small></h2>
   <div class="list" id="list-tba">{{ tba_cards }}</div>
 </section>
 <p class="empty" id="empty" hidden>沒有符合條件的活動。可重設篩選，或查看其他日期與類型。</p>

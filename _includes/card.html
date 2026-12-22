@@ -5,49 +5,50 @@
 {%- assign prevyear = conf.year | minus: 1 -%}
 {%- assign deadline = conf.deadline[i] | replace: '%y', conf.year | replace: '%Y', prevyear -%}
 {%- assign conf_id = conf.name | append: conf.year | append: '-' | append: i | slugify -%}
-{%- assign series_page = nil -%}{%- if conf.series and include.series_links -%}{%- assign series_page = site.series | where: "key", conf.series | first -%}{%- endif -%}
+{%- assign conf_series = nil -%}{%- if conf.series -%}{%- assign conf_series = site.series | where: "key", conf.series | first -%}{%- endif -%}
+{%- assign conf_category = nil -%}{%- if conf_series -%}{%- assign conf_category = site.data.categories | where: "key", conf_series.category | first -%}{%- endif -%}
 <article id="{{ conf_id }}" class="card"
   data-deadline="{{ deadline }}" data-tz="{{ conf.timezone | default: 'Etc/GMT+12' }}"
-  data-kind="{{ conf.deadline_kind | default: 'registration' }}" data-tags="{{ conf.tags | join: ' ' }}"
+  data-kind="{{ conf.deadline_kind | default: 'registration' }}" data-tags="{{ conf.tags | join: ' ' }}{% if conf_category %} {{ conf_category.key }}{% endif %}"
   data-title="{{ conf.name }} {{ conf.year }}{% if num_deadlines > 1 %}（截止 {{ i | plus: 1 }}/{{ num_deadlines }}）{% endif %}"
-  data-deadline-label="{{ deadline_label | escape }}" data-comment="{{ conf.comment | escape }}" data-link="{{ conf.link }}" data-place="{{ conf.place }}">
+  data-name="{{ conf.name | escape }}" data-deadline-label="{{ deadline_label | escape }}" data-comment="{{ conf.comment | escape }}" data-link="{{ conf.link }}" data-place="{{ conf.place }}">
+  <div class="card-date" aria-hidden="true">
+    {%- if deadline == "TBA" %}<b>TBA</b><span>待公布</span>
+    {%- else %}<b>{{ deadline | date: "%-m/%-d" }}</b><span>{{ deadline | date: "%Y" }}</span>{% endif -%}
+  </div>
   <div class="card-main">
+    <p class="card-label"><span class="dl-label">{{ deadline_label }}</span>{% if conf_category %}<span class="tag tag-cat">{{ conf_category.name }}</span>{% endif %}
+      {%- for tag in conf.tags -%}{%- if tag != 'EDU' -%}
+      {%- assign t = site.data.types | where: "tag", tag | first -%}
+      <span class="tag">{{ t.name | default: tag }}</span>
+      {%- endif -%}{%- endfor -%}
+    </p>
     <h3><a href="{{ conf.link }}" target="_blank" rel="noopener">{{ conf.name }} <span class="yr">{{ conf.year }}</span></a></h3>
     <p class="meta">
       <span class="when">
         {%- if conf.date -%}{{ conf.date }}{%- elsif conf.start -%}
           {{ conf.start | date: "%Y/%m/%d" }}{% if conf.end and conf.end != conf.start %} – {{ conf.end | date: "%Y/%m/%d" }}{% endif %}
-        {%- else -%}{{ conf.date }}{%- endif -%}
+        {%- endif -%}
       </span>
-      {% if conf.place %}<span class="where"><a href="https://maps.google.com/?q={{ conf.place | url_encode }}" target="_blank" rel="noopener">{{ conf.place }}</a></span>{% endif %}
+      {% if conf.place %}<span class="where">{% if conf.place == 'Online' %}線上{% else %}<a href="https://maps.google.com/?q={{ conf.place | url_encode }}" target="_blank" rel="noopener">{{ conf.place | replace: ', Taiwan', '' | replace: 'New Taipei', '新北' | replace: 'Taipei', '台北' | replace: 'Taichung', '台中' | replace: 'Hsinchu', '新竹' | replace: 'Tainan', '台南' | replace: 'Kaohsiung', '高雄' | replace: 'Taiwan', '台灣' }}</a>{% endif %}</span>{% endif %}
     </p>
     <p class="desc">{{ conf.description }}</p>
-    <p class="tags">
-      {%- for tag in conf.tags -%}
-      {%- assign t = site.data.types | where: "tag", tag | first -%}
-      <span class="tag tag-{{ tag | downcase }}">{{ t.name | default: tag }}</span>
-      {%- endfor -%}
-    </p>
-  </div>
-  <div class="card-side">
-    <div class="countdown" aria-label="倒數"><span class="cd-num">{% if deadline == "TBA" %}TBA{% endif %}</span><span class="cd-unit"></span></div>
-    <div class="deadline">
-      <span class="dl-label">{{ deadline_label }}{% if num_deadlines > 1 %}（{{ i | plus: 1 }}/{{ num_deadlines }}）{% endif %}</span>
-      <time class="dl-time" {% if deadline != "TBA" %}datetime="{{ deadline | date: '%Y-%m-%dT%H:%M' }}"{% endif %}>{% if deadline == "TBA" %}尚未公布{% else %}{{ deadline | date: "%Y/%m/%d %H:%M" }}{% endif %}</time>
-    </div>
     {% if conf.comment %}<p class="note">{{ conf.comment }}</p>{% endif %}
-    {% if conf.verified %}<p class="note"><a href="{{ conf.source | default: conf.link }}" target="_blank" rel="noopener">官方公告</a> · 查核 <time datetime="{{ conf.verified | date: '%Y-%m-%d' }}">{{ conf.verified | date: '%Y/%m/%d' }}</time></p>{% endif %}
     {%- capture report_title -%}[資料更正] {{ conf.name }} {{ conf.year }}{%- endcapture -%}
     {%- capture report_body -%}活動：{{ conf.name }} {{ conf.year }}
 目前顯示的截止時間：{{ deadline }}
 正確資訊：
 官方公告連結：{%- endcapture %}
-    <a class="report" href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}/issues/new?title={{ report_title | url_encode }}&amp;body={{ report_body | url_encode }}" target="_blank" rel="noopener nofollow">資訊有誤？回報更正</a>
+    <p class="source">{% if conf.verified %}<a href="{{ conf.source | default: conf.link }}" target="_blank" rel="noopener">官方公告</a>・<time datetime="{{ conf.verified | date: '%Y-%m-%d' }}">{{ conf.verified | date: '%Y/%m/%d' }}</time> 查核・{% endif %}<a class="report" href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}/issues/new?title={{ report_title | url_encode }}&amp;body={{ report_body | url_encode }}" target="_blank" rel="noopener nofollow">回報更正</a></p>
+  </div>
+  <div class="card-side">
+    <div class="countdown" aria-label="倒數"><span class="cd-num">{% if deadline == "TBA" %}尚未公布{% endif %}</span><span class="cd-unit"></span></div>
+    <time class="dl-time" {% if deadline != "TBA" %}datetime="{{ deadline | date: '%Y-%m-%dT%H:%M' }}"{% endif %}>{% if deadline == "TBA" %}期限待主辦單位公告{% else %}{{ deadline | date: "%Y/%m/%d %H:%M" }}{% endif %}</time>
     <div class="actions">
-      {% if series_page %}<a class="btn btn-sm" href="{{ series_page.url | prepend: site.baseurl }}">歷年時程</a>{% endif %}
-    <a class="btn btn-sm" href="{{ conf.link }}" target="_blank" rel="noopener">活動官網</a>
+      {% if deadline != "TBA" %}<a class="btn btn-sm gcal" href="#" target="_blank" rel="noopener" hidden>加入日曆</a>{% endif %}
+      {% if conf_series and include.series_links %}<a class="btn btn-sm" href="{{ conf_series.url | prepend: site.baseurl }}">歷年時程</a>{% endif %}
+      <button type="button" class="btn btn-sm fav" aria-pressed="false" aria-label="收藏 {{ conf.name | escape }} {{ conf.year }} {{ deadline_label | escape }}">收藏</button>
       <a class="btn btn-sm share" href="#{{ conf_id }}" title="複製這個活動的連結">分享</a>
-      {% if deadline != "TBA" %}<a class="btn btn-sm gcal" href="#" target="_blank" rel="noopener" hidden>＋ Google 日曆</a>{% endif %}
     </div>
   </div>
 </article>

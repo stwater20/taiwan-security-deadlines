@@ -1,0 +1,38 @@
+{%- comment -%} Events by start date, whether or not registration has closed. extras.js refreshes the day counts. {%- endcomment -%}
+{%- assign today = site.time | date: '%s' | plus: 28800 | divided_by: 86400 -%}
+{%- assign rows = '' -%}
+{%- for event in site.data.conferences -%}{%- if event.start -%}
+  {%- capture row_prefix -%}{{ forloop.index0 }}{%- endcapture -%}
+  {%- assign parts = event.sessions | default: nil -%}
+  {%- assign last = 0 -%}{%- if parts -%}{%- assign last = parts.size | minus: 1 -%}{%- endif -%}
+  {%- for k in (0..last) -%}
+    {%- assign part = event -%}{%- if parts -%}{%- assign part = parts[k] -%}{%- endif -%}
+    {%- assign part_end = part.end | default: part.start -%}
+    {%- assign s = part.start | date: '%Y-%m-%d' | append: ' 00:00 +0000' | date: '%s' | divided_by: 86400 -%}
+    {%- assign e = part_end | date: '%Y-%m-%d' | append: ' 00:00 +0000' | date: '%s' | divided_by: 86400 -%}
+    {%- assign span = e | minus: s -%}
+    {%- if e >= today and span < 60 -%}
+      {%- capture row -%}{{ s }}~{{ row_prefix }}~{{ part.start | date: '%Y-%m-%d' }}~{{ part_end | date: '%Y-%m-%d' }}~{{ part.label }}{%- endcapture -%}
+      {%- assign rows = rows | append: row | append: '^' -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}{%- endfor -%}
+{%- assign rows = rows | split: '^' | sort -%}
+{%- if rows.size > 0 -%}
+<section class="upcoming" id="upcoming" aria-labelledby="h-upcoming">
+  <h2 id="h-upcoming" class="section-title">活動即將舉行 <small>依開始日期排序，部分報名已截止</small></h2>
+  <ol class="up-list">
+    {%- for row in rows %}
+    {%- assign f = row | split: '~' -%}{%- assign idx = f[1] | plus: 0 -%}{%- assign event = site.data.conferences[idx] -%}
+    {%- capture up_name -%}{{ event.name }}{% if f[4] and f[4] != '' %} {{ f[4] }}{% endif %}{%- endcapture %}
+    <li class="up-item" data-start="{{ f[2] }}" data-end="{{ f[3] }}" data-name="{{ up_name | escape }}" data-card="{{ event.name | append: event.year | append: '-0' | slugify }}">
+      <a href="{{ event.link }}" target="_blank" rel="noopener">
+        <span class="up-date"><b>{{ f[2] | date: '%-m/%-d' }}</b>{% if f[3] != f[2] %}–{{ f[3] | date: '%-m/%-d' }}{% endif %}</span>
+        <span class="up-name">{{ up_name }}</span>
+        <span class="up-when"></span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif -%}

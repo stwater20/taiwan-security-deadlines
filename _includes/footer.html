@@ -23,7 +23,8 @@
   <p id="share-status" role="status"></p>
   <div id="share-fallback" hidden><label for="share-url">請選取並複製以下內容</label><textarea id="share-url" class="share-text" rows="3" readonly></textarea></div>
 </div>
-<script src="{{ site.baseurl }}/static/js/share.js" defer></script>
+<script src="{{ site.baseurl }}/static/js/share.js?v={{ site.time | date: '%s' }}" defer></script>
 <script>window.SITE_DOMAIN = {{ site.domain | jsonify }};</script>
+<script src="{{ site.baseurl }}/static/js/extras.js?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ site.baseurl }}/static/js/main.js?v={{ site.time | date: '%s' }}" defer></script>
 {% if site.ga_id %}{% include analytics.html %}{% endif %}

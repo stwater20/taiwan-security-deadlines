@@ -7,3 +7,9 @@
 - key: conferences
   name: 資安研討會
   url: /conferences/
+- key: careers
+  name: 實習・獎學金
+  url: /careers/
+- key: certifications
+  name: 資安證照
+  url: /certifications/

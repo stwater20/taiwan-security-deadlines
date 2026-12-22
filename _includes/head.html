@@ -4,7 +4,9 @@
 <meta name="description" content="{{ include.description | default: site.description | escape }}">
 <meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow, max-image-preview:large{% endif %}">
 <meta name="author" content="{{ site.author }}">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1322" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('tsd:theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="{{ include.url }}">
 <link rel="alternate" type="text/calendar" title="台灣資安活動截止日 (iCal)" href="{{ site.baseurl }}/ical/deadlines-all.ical">
 

@@ -8,7 +8,7 @@
 
 👉 **線上瀏覽：[taiwan-security-deadlines](https://taiwan-security-deadlines.sectools.tw)**
 
-收錄範圍包含：AIS3 暑期課程、AIS3 Junior、MyFirstCTF、臺灣好厲駭、HITCON、CYBERSEC 臺灣資安大會、金盾獎、全國技能競賽等。
+收錄範圍包含：AIS3 暑期課程、AIS3 Junior、MyFirstCTF、臺灣好厲駭、HITCON、CYBERSEC 臺灣資安大會、金盾獎、全國技能競賽、資安實習與獎學金、iPAS 資訊安全工程師等。
 
 本專案源自 [ai-deadlines](https://aideadlin.es)（@abhshkdz）與 [sec-deadlines](https://github.com/sec-deadlines/sec-deadlines.github.io)，由 [SecTools.tw](https://sectools.tw) 開源資安工具共享平台維護。本網站提供的所有資訊僅供參考，報名前請以主辦單位公告為準！
 
@@ -60,6 +60,7 @@
 | `timezone` |  | [tz 格式](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)時區。**台灣活動請填 `Asia/Taipei`**，不填會被當成 AoE (UTC-12) |
 | `date` |  | 活動舉辦日期（顯示用文字，沒有 `start` 時才會顯示） |
 | `start` / `end` |  | 活動起訖日（`YYYY-MM-DD`），用來顯示日期並產生 Google 搜尋的活動結構化資料，建議填寫 |
+| `sessions` |  | 分段舉行時各段的 `start`／`end`／`label`（例如初賽、決賽），供「即將舉行」與月曆標示實際日期 |
 | `description` |  | 活動簡介 |
 | `comment` |  | 補充說明，例如多個 deadline 各代表什麼 |
 | `deadline_labels` |  | 與 `deadline` 順序相同的期限名稱，例如 `[早鳥徵稿截止, 正式徵稿截止]`；省略時顯示「報名截止」，同時用於網頁與行事曆 |
@@ -127,7 +128,10 @@ jekyll serve   # http://localhost:4000/
 
 - `/getting-started/`：第一次選擇 CTF、營隊或研討會的新手指南。
 - `/share/`：可複製的網站介紹、Markdown 連結與 GitHub 活動推薦表。
-- 首頁支援 `q`、`tags`、`window=7|30`、`kind=cfp` 篩選網址；按「分享這組篩選」即可複製。分享不會代替使用者發文。
+- `/careers/`、`/certifications/`：實習・獎學金與資安證照分類頁，分類定義在 `_data/categories.yml`，活動的分類取自所屬 `_series/` 頁面的 `category`。
+- 實習、獎學金與考試不屬於 Google 定義的活動，請不要填 `start`／`end`，改用 `date` 說明時間。
+- 首頁可切換列表與月曆；收藏與深淺色設定只存在使用者的瀏覽器。
+- 首頁支援 `q`、`tags`（例如 `ctf,ONLINE`；類型之間為「或」，與形式之間為「且」）、`window=7|30`、`kind=registration|cfp` 篩選網址；按「分享這組篩選」即可複製。分享不會代替使用者發文。
 - `.github/ISSUE_TEMPLATE/event.yml` 收集官方來源與期限，由維護者核實後收錄。
 - 頁尾「活動資料最近查核」取自資料的 `verified` 欄位，與頁面建置時間分開顯示。
 

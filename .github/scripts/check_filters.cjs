@@ -54,12 +54,12 @@ class Element {
   scrollIntoView() { this.scrolled = true; }
 }
 
-function setup({ url = 'https://example.org/', savedTags = [], clipboard } = {}) {
+function setup({ url = 'https://example.org/', savedTags = [], savedFavorites, grouped = false, clipboard } = {}) {
   const elements = {};
   const ids = ['list-open', 'list-tba', 'list-past', 'sec-tba', 'sec-past', 'h-open',
     'past-count', 'empty', 'q', 'deadline-window', 'deadline-kind', 'reset-filters',
     'share-filters', 'filter-summary', 'share-status', 'share-fallback', 'share-url',
-    'stat-open', 'stat-next', 'stat-next-label'];
+    'stat-open', 'stat-next', 'stat-next-label', 'only-fav'];
   ids.forEach(id => { elements[id] = new Element(id); });
   elements['h-open'].parentNode = new Element('open-section');
   elements['deadline-window'].value = 'all';
@@ -81,14 +81,17 @@ function setup({ url = 'https://example.org/', savedTags = [], clipboard } = {})
       'data-link': 'https://example.org/official', 'data-place': 'Taipei',
       'data-comment': '官方提醒', 'data-deadline-label': kind === 'cfp' ? '徵稿截止' : '報名截止'
     }, title);
-    ['.cd-num', '.cd-unit', '.dl-time', '.gcal'].forEach(selector => {
+    ['.cd-num', '.cd-unit', '.dl-time', '.gcal', '.fav'].forEach(selector => {
       card.selectors[selector] = new Element();
     });
     elements[id] = card;
     return card;
   });
-  const chips = ['ONLINE', 'ONSITE'].map(tag => new Element(tag, { class: 'chip', 'data-tag': tag }));
+  const chips = ['ONLINE', 'ONSITE'].map(tag => new Element(tag, {
+    class: 'chip', 'data-tag': tag, ...(grouped ? { 'data-group': 'category' } : {})
+  }));
   const values = new Map([['test:filters', JSON.stringify(savedTags)]]);
+  if (savedFavorites) values.set('test:favorites', JSON.stringify(savedFavorites));
   const location = new URL(url);
   const intervals = [];
   const context = {
@@ -153,6 +156,23 @@ async function main() {
 
   const tagged = setup({ url: 'https://example.org/?tags=ONLINE&window=30&kind=cfp' });
   assert.deepEqual(tagged.visible(), ['month'], 'Nonempty URL tags are restored');
+  const both = setup({ url: 'https://example.org/?tags=ONLINE,ONSITE' });
+  assert.deepEqual(both.visible(), [], 'Tags in different groups must all match');
+  const either = setup({ url: 'https://example.org/?tags=ONLINE,ONSITE', grouped: true });
+  assert.equal(either.visible().length, 7, 'Tags in the same group match any');
+  const registration = setup({ url: 'https://example.org/?tags=&kind=registration' });
+  assert.deepEqual(registration.visible(), ['soon', 'thirty'], 'Registration deadlines can be isolated');
+
+  const saved = setup({ savedFavorites: ['month'] });
+  assert.equal(saved.elements.month.selectors['.fav'].getAttribute('aria-pressed'), 'true');
+  saved.elements['only-fav'].fire('click');
+  assert.deepEqual(saved.visible(), ['month'], 'Favorites filter shows saved cards only');
+  saved.elements.soon.selectors['.fav'].fire('click');
+  assert.deepEqual(saved.values.get('test:favorites'), '["month","soon"]', 'Favorites are stored');
+  assert.deepEqual(saved.visible(), ['soon', 'month']);
+  saved.elements['reset-filters'].fire('click');
+  assert.equal(saved.visible().length, 7, 'Reset leaves the favorites view');
+  assert.equal(saved.values.get('test:favorites'), '["month","soon"]', 'Reset keeps saved favorites');
   const malformed = setup({ url: 'https://example.org/#%' });
   assert.equal(malformed.intervals.length, 1, 'Malformed percent-encoded hash must not stop countdown initialization');
 
@@ -167,7 +187,7 @@ async function main() {
   assert.equal(rejected.elements['share-fallback'].hidden, false, 'Rejected clipboard shows manual fallback');
   assert.equal(rejected.elements['share-url'].value, 'https://example.org/?kind=cfp');
   assert.match(rejected.elements['share-status'].textContent, /手動複製/);
-  console.log('PASS: 7/30-day boundaries, CFP/search, shared URL restore, empty tags override, reset, malformed hash and clipboard fallbacks');
+  console.log('PASS: 7/30-day boundaries, tag groups, favorites, CFP/search, shared URL restore, empty tags override, reset, malformed hash and clipboard fallbacks');
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });

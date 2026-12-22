@@ -1,0 +1,26 @@
+{%- comment -%} Open deadlines, soonest first. main.js keeps the first four current. {%- endcomment -%}
+{%- assign now_epoch = site.time | date: '%s' | plus: 0 -%}
+{%- assign rows = '' -%}
+{%- for event in site.data.conferences -%}
+  {%- assign event_prevyear = event.year | minus: 1 -%}
+  {%- assign offset = '-1200' -%}{%- if event.timezone == 'Asia/Taipei' -%}{%- assign offset = '+0800' -%}{%- endif -%}
+  {%- for raw in event.deadline -%}{%- if raw != 'TBA' -%}
+    {%- assign when = raw | replace: '%y', event.year | replace: '%Y', event_prevyear -%}
+    {%- assign epoch = when | append: ' ' | append: offset | date: '%s' | plus: 0 -%}
+    {%- if epoch > now_epoch -%}
+      {%- capture row -%}{{ epoch }}~{{ event.name | append: event.year | append: '-' | append: forloop.index0 | slugify }}~{{ when | date: '%-m/%-d' }}~{{ event.name | escape }}~{{ event.deadline_labels[forloop.index0] | default: '報名截止' | escape }}{%- endcapture -%}
+      {%- assign rows = rows | append: row | append: '^' -%}
+    {%- endif -%}
+  {%- endif -%}{%- endfor -%}
+{%- endfor -%}
+{%- assign rows = rows | split: '^' | sort -%}
+<aside class="board" aria-labelledby="h-board">
+  <h2 id="h-board">接下來的期限</h2>
+  <p class="board-next"><b id="stat-next">{{ rows.size }} 筆</b><span id="stat-next-label">待截止</span></p>
+  <ol id="next-list">
+    {%- for row in rows %}{% assign f = row | split: '~' %}
+    <li data-id="{{ f[1] }}"{% if forloop.index > 4 %} hidden{% endif %}><a href="#{{ f[1] }}"><b>{{ f[2] }}</b><span>{{ f[3] }}<small>{{ f[4] }}</small></span></a></li>
+    {%- endfor %}
+  </ol>
+  <p class="board-foot"><span id="stat-open">{{ rows.size }}</span> 筆待截止・共收錄 {{ site.data.conferences.size }} 筆活動</p>
+</aside>
