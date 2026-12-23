@@ -191,6 +191,7 @@
     state.set('tags', active.join(','));
     if (windowSelect && windowSelect.value !== 'all') state.set('window', windowSelect.value);
     if (kindSelect && kindSelect.value !== 'all') state.set('kind', kindSelect.value);
+    if (window.deadlineView === 'calendar') state.set('view', 'calendar');
     history.replaceState(null, '', location.pathname + '?' + state.toString() + location.hash);
   }
   // Tags in the same group (event types) widen the result; everything else narrows it.
@@ -211,6 +212,7 @@
     if (favButton) favButton.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
   if (favButton) favButton.addEventListener('click', function () { setOnlyFavorites(!onlyFavorites); filter(); });
+  window.syncDeadlineURL = syncURL;
   function changed() { syncURL(); filter(); }
   chips.forEach(function (c) {
     var tag = c.getAttribute('data-tag');

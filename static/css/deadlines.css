@@ -114,6 +114,7 @@ button { font: inherit; cursor: pointer; }
 .board li span { font-size: 14px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .board li small { display: block; font-size: 13px; color: var(--board-muted); overflow: hidden; text-overflow: ellipsis; }
 .board :focus-visible { outline-color: #fff; }
+.board-next .board-state { font-size: 32px; }
 .board-foot { margin: 0; padding-top: 12px; border-top: 1px solid var(--board-line); font-size: 13px; color: var(--board-muted); }
 
 /* Buttons --------------------------------------------------------------- */
@@ -197,6 +198,13 @@ details.past[open] summary .section-title::before { transform: rotate(45deg); }
 .card.is-past .card-date b { font-size: 20px; color: var(--muted); }
 .card.is-past h3 { font-size: 17px; }
 .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; max-width: 220px; }
+.tag-new { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.cal-menu { position: relative; }
+.cal-menu summary { width: 100%; list-style: none; cursor: pointer; }
+.cal-menu summary::-webkit-details-marker { display: none; }
+.cal-menu > div { position: absolute; z-index: 4; top: calc(100% + 4px); left: 0; min-width: 210px; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(10, 20, 45, .16); }
+.cal-menu > div a, .cal-menu > div button { display: block; width: 100%; padding: 9px 12px; border: 0; border-radius: 6px; background: none; color: var(--text); font-size: 14px; text-align: left; }
+.cal-menu > div a:hover, .cal-menu > div button:hover { background: var(--surface-2); text-decoration: none; }
 .card.flash { animation: flash 2.4s ease-out; }
 @keyframes flash { 0%, 40% { background: var(--accent-soft); box-shadow: 0 0 0 12px var(--accent-soft); } 100% { background: transparent; box-shadow: 0 0 0 12px transparent; } }
 
@@ -235,6 +243,22 @@ details.past[open] summary .section-title::before { transform: rotate(45deg); }
 .discovery-grid b, .discovery-grid span { display: block; }
 .discovery-grid span { margin-top: 2px; color: var(--muted); font-size: 14px; }
 .series-index { margin-top: 40px; }
+.type-columns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+.type-columns h3 { margin: 0; padding: 12px 0 8px; border-top: 2px solid var(--accent); font-size: 16px; }
+.type-columns h3 a { color: var(--text); }
+.type-columns ul { list-style: none; margin: 0; padding: 0; }
+.type-columns li a { display: block; padding: 6px 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.type-columns li a:hover { color: var(--accent-strong); }
+.month-title { margin: 28px 0 4px; font-size: 18px; }
+.table-wrap { overflow-x: auto; }
+.timetable { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.timetable th { padding: 8px 20px 8px 0; text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.timetable td { padding: 11px 20px 11px 0; border-top: 1px solid var(--border); vertical-align: top; }
+.timetable td:first-child { white-space: nowrap; color: var(--muted); }
+.timetable td b { color: var(--text); }
+section > .table-wrap .timetable td { width: 24%; }
+.timetable.usual td:first-child { color: var(--text); }
+.timetable.usual td:last-child { width: 50%; }
 .series-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 28px; }
 .series-grid a { display: block; height: 100%; padding: 12px 0; border-top: 1px solid var(--border); color: var(--text); }
 .series-grid a:hover { text-decoration: none; }
@@ -243,11 +267,13 @@ details.past[open] summary .section-title::before { transform: rotate(45deg); }
 .series-grid span { display: block; font-size: 13px; color: var(--muted); }
 
 /* Series and article pages ---------------------------------------------- */
-.hero-sub h1 { font-size: clamp(27px, 4.4vw, 40px); }
+.hero-sub h1 { font-size: clamp(27px, 3.6vw, 38px); }
+.hero-sub .hero-grid { padding-top: 8px; }
+.hero-sub h1 span { display: inline-block; }
 .hero-slim { padding-bottom: 28px; }
 .crumbs { margin-top: 12px; font-size: 14px; color: var(--muted); display: flex; gap: 8px; }
 .crumbs a { text-decoration: underline; text-underline-offset: 3px; }
-.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; margin: 0 0 28px; max-width: 880px; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 32px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--border); }
 .facts div { min-width: 0; }
 .facts dt { font-size: 13px; color: var(--muted); }
 .facts dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
@@ -295,6 +321,8 @@ code { font-family: var(--mono); font-size: .9em; background: var(--surface-2); 
   .hero-grid { grid-template-columns: 1fr; gap: 28px; padding-top: 8px; }
   .nav-links { order: 3; width: 100%; margin-left: 0; overflow-x: auto; scrollbar-width: none; }
   .brand { margin-right: auto; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .type-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card { grid-template-columns: 76px minmax(0, 1fr) 200px; gap: 18px; }
 }
 @media (max-width: 720px) {
@@ -328,7 +356,17 @@ code { font-family: var(--mono); font-size: .9em; background: var(--surface-2); 
   .cal-agenda small { grid-column: 2; color: var(--muted); }
   .up-item a { grid-template-columns: 96px minmax(0, 1fr); gap: 0 12px; }
   .up-when { grid-column: 2; }
-  .discovery-grid, .faq, .facts { grid-template-columns: 1fr; }
+  .faq { grid-template-columns: 1fr; }
+  .facts { gap: 14px 20px; }
+  .discovery-grid, .type-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .type-columns { gap: 20px; }
+  .discovery-grid a { padding: 14px 16px; }
+  .timetable { font-size: 14px; min-width: 520px; }
   .faq { gap: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+@media print {
+  .topbar, .subscribe, .toolbar, .filter-options, .actions, .research-tools, .discovery-grid, .footer-links, .source { display: none !important; }
+  .toolbar { position: static; }
+  .card { break-inside: avoid; }
+}

@@ -1,0 +1,13 @@
+{%- comment -%} Sets `rows`: "epoch~name~label~MM~date~time~series url~official~event date" for every dated deadline, sorted. {%- endcomment -%}
+{%- assign rows = '' -%}
+{%- for event in include.entries -%}
+  {%- assign event_prevyear = event.year | minus: 1 -%}
+  {%- assign offset = '-1200' -%}{%- if event.timezone == 'Asia/Taipei' -%}{%- assign offset = '+0800' -%}{%- endif -%}
+  {%- assign row_series = nil -%}{%- if event.series -%}{%- assign row_series = site.series | where: 'key', event.series | first -%}{%- endif -%}
+  {%- for raw in event.deadline -%}{%- if raw != 'TBA' -%}
+    {%- assign when = raw | replace: '%y', event.year | replace: '%Y', event_prevyear -%}
+    {%- capture row -%}{{ when | append: ' ' | append: offset | date: '%s' }}~{{ event.name | escape }}~{{ event.deadline_labels[forloop.index0] | default: '報名截止' | escape }}~{{ when | date: '%Y-%m' }}~{{ when | date: '%Y/%m/%d' }}~{{ when | date: '%H:%M' }}~{{ row_series.url }}~{{ event.link }}~{{ event.date | escape }}{%- endcapture -%}
+    {%- assign rows = rows | append: row | append: '^' -%}
+  {%- endif -%}{%- endfor -%}
+{%- endfor -%}
+{%- assign rows = rows | split: '^' | sort -%}

@@ -3,6 +3,7 @@ key: "thjcc"
 name: "THJCC CTF 高中職聯合資安競賽"
 kind: "CTF 競賽・高中職"
 category: "ctf"
+audiences: ["high-school"]
 order: 12
 organizer: "高中生資訊社群 SCINT、SCIST 等"
 audience: "台灣高中職學生（競獎資格）"

@@ -1,0 +1,60 @@
+---
+permalink: /calendar/
+updated: 2026-12-23
+description: 台灣資安活動幾月報名？依月份整理 CTF 比賽、資安營隊、研討會徵稿、實習與證照考試的報名截止日，附 2027 年已公布期限與往年時程對照。
+---
+{%- assign years = site.data.conferences | map: "year" | sort -%}
+{%- assign y = years | last -%}
+{%- capture page_title -%}{{ y }} 資安活動時程表：每月報名截止一覽｜資安行事曆{%- endcapture -%}
+{%- assign page_url = site.url | append: site.baseurl | append: page.url -%}
+{%- assign home_url = site.url | append: site.baseurl | append: "/" -%}
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    {% include head.html title=page_title url=page_url description=page.description image="calendar" %}
+    <script type="application/ld+json">
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "台灣資安活動行事曆", "item": "{{ home_url }}" },
+      { "@type": "ListItem", "position": 2, "name": "全年時程表", "item": "{{ page_url }}" } ] }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#list">跳到時程表</a>
+    <header class="hero hero-sub">
+      <div class="wrap">
+        {% include topbar.html %}
+        <nav class="crumbs" aria-label="麵包屑"><a href="{{ site.baseurl }}/">所有活動</a><span aria-hidden="true">›</span><span>全年時程表</span></nav>
+        <h1>{{ y }} 資安活動時程表</h1>
+        <p class="lead">幾月該報名什麼？先看已公布的期限，再用往年時程預估還沒公告的活動。</p>
+        {% include subscribe.html feed="deadlines-all" %}
+      </div>
+    </header>
+    <main id="list" class="wrap">
+      {% include deadline-rows.html entries=site.data.conferences %}
+      {%- assign now_epoch = site.time | date: '%s' | plus: 0 %}
+      <section aria-labelledby="h-open-months">
+        <h2 id="h-open-months" class="section-title">已公布的期限</h2>
+        {%- assign month = '' -%}
+        {%- for row in rows -%}{%- assign f = row | split: '~' -%}{%- assign epoch = f[0] | plus: 0 -%}
+        {%- if epoch > now_epoch -%}
+        {%- if f[3] != month -%}{%- if month != '' %}</tbody></table></div>{% endif -%}{%- assign month = f[3] -%}{%- assign month_date = month | append: '-01' %}
+        <h3 class="month-title">{{ month_date | date: '%Y 年 %-m 月' }}</h3>
+        <div class="table-wrap"><table class="timetable"><thead class="sr"><tr><th>截止</th><th>活動</th><th>期限</th><th>活動日期</th></tr></thead><tbody>
+        {%- endif %}
+        <tr><td><b>{{ f[4] | date: '%-m/%-d' }}</b> {{ f[5] }}</td><td>{% if f[6] and f[6] != '' %}<a href="{{ f[6] | prepend: site.baseurl }}">{{ f[1] }}</a>{% else %}{{ f[1] }}{% endif %}</td><td>{{ f[2] }}</td><td>{{ f[8] }}</td></tr>
+        {%- endif -%}{%- endfor -%}{%- if month != '' %}</tbody></table></div>{% else %}<p>目前沒有已公布的期限。</p>{% endif %}
+      </section>
+      <section aria-labelledby="h-usual">
+        <h2 id="h-usual" class="section-title">往年都在幾月？ <small>依歷屆時程整理，實際日期以官方公告為準</small></h2>
+        <div class="table-wrap"><table class="timetable usual"><thead><tr><th>活動</th><th>類型</th><th>往年時程</th></tr></thead><tbody>
+        {%- assign all_series = site.series | sort: "order" -%}
+        {%- for c in site.data.categories -%}{%- for s in all_series -%}{%- if s.category == c.key and s.schedule %}
+        <tr><td><a href="{{ s.url | prepend: site.baseurl }}">{{ s.name }}</a></td><td>{{ c.name }}</td><td>{{ s.schedule }}</td></tr>
+        {%- endif -%}{%- endfor -%}{%- endfor %}
+        </tbody></table></div>
+      </section>
+      {% include category-nav.html current="calendar" %}
+    </main>
+    {% include footer.html %}
+  </body>
+</html>

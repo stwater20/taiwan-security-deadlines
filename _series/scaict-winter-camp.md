@@ -3,6 +3,7 @@ key: "scaict-winter-camp"
 name: "SCAICT 聯合寒訓"
 kind: "資安營隊・高中生寒假"
 category: "camps"
+audiences: ["high-school"]
 order: 17
 organizer: "SCAICT 中部高中電資社團聯合會議"
 audience: "以高中生為主，程度不限"

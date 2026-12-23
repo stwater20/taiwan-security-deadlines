@@ -4,6 +4,11 @@
 <html lang="zh-Hant-TW">
   <head>
     {% include head.html title=page_title url=page_url description=page.description %}
+    <script type="application/ld+json">
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "台灣資安活動行事曆", "item": "{{ site.url }}{{ site.baseurl }}/" },
+      { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": "{{ page_url }}" } ] }
+    </script>
   </head>
   <body>
     <header class="hero hero-sub hero-slim">

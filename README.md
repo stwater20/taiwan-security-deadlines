@@ -60,6 +60,7 @@
 | `timezone` |  | [tz 格式](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)時區。**台灣活動請填 `Asia/Taipei`**，不填會被當成 AoE (UTC-12) |
 | `date` |  | 活動舉辦日期（顯示用文字，沒有 `start` 時才會顯示） |
 | `start` / `end` |  | 活動起訖日（`YYYY-MM-DD`），用來顯示日期並產生 Google 搜尋的活動結構化資料，建議填寫 |
+| `added` |  | 收錄日期（`YYYY-MM-DD`）。填寫後會出現在 `/feed.xml`，並於 14 天內標示「新收錄」 |
 | `sessions` |  | 分段舉行時各段的 `start`／`end`／`label`（例如初賽、決賽），供「即將舉行」與月曆標示實際日期 |
 | `description` |  | 活動簡介 |
 | `comment` |  | 補充說明，例如多個 deadline 各代表什麼 |
@@ -110,7 +111,7 @@ jekyll serve   # http://localhost:4000/
 
 ### 搜尋收錄與 SEO
 
-網站使用 Jekyll 產生可直接爬取的活動、分類與系列頁面，並提供 canonical、分享摘要、活動及麵包屑結構化資料。`jekyll-sitemap` 自動建立 `/sitemap.xml`，`/robots.txt` 提供網站地圖位置。
+網站使用 Jekyll 產生可直接爬取的活動、分類與系列頁面，並提供 canonical、分享摘要、活動及麵包屑結構化資料。`sitemap.xml` 以活動的 `verified` 或頁面的 `updated` 作為更新日期，修改內容時請一併更新，`/robots.txt` 提供網站地圖位置。
 
 部署後可在 [Google Search Console](https://search.google.com/search-console) 驗證 `taiwan-security-deadlines.sectools.tw`，提交 `https://taiwan-security-deadlines.sectools.tw/sitemap.xml`，並用網址檢查工具查看首頁、`/conferences/` 與活動系列頁的收錄狀態。網站地圖與結構化資料不保證排名或複合式搜尋結果；應持續更新官方期限與有用內容。
 
@@ -130,6 +131,9 @@ jekyll serve   # http://localhost:4000/
 - `/share/`：可複製的網站介紹、Markdown 連結與 GitHub 活動推薦表。
 - `/careers/`、`/certifications/`：實習・獎學金與資安證照分類頁，分類定義在 `_data/categories.yml`，活動的分類取自所屬 `_series/` 頁面的 `category`。
 - 實習、獎學金與考試不屬於 Google 定義的活動，請不要填 `start`／`end`，改用 `date` 說明時間。
+- `/high-school/` 收錄 `_series/` 中 `audiences` 含 `high-school` 的活動；`/calendar/` 依月份列出期限與往年時程。
+- 各分類有獨立 iCal，例如 `/ical/ctf.ical`；新收錄活動可用 `/feed.xml` 訂閱。
+- 分享圖位於 `static/img/og/`，新增系列或分類後執行 `python3 .github/scripts/make_og.py`（需要 Pillow 與 macOS 中文字型）；缺圖時使用首頁圖。
 - 首頁可切換列表與月曆；收藏與深淺色設定只存在使用者的瀏覽器。
 - 首頁支援 `q`、`tags`（例如 `ctf,ONLINE`；類型之間為「或」，與形式之間為「且」）、`window=7|30`、`kind=registration|cfp` 篩選網址；按「分享這組篩選」即可複製。分享不會代替使用者發文。
 - `.github/ISSUE_TEMPLATE/event.yml` 收集官方來源與期限，由維護者核實後收錄。

@@ -2,12 +2,14 @@
 # 新增／更新活動請見 README「如何貢獻」。
 # series 對應 _series/ 底下的活動介紹頁（選填）。
 # start / end（YYYY-MM-DD）為選填，有填會用來顯示活動日期並產生 Google 活動結構化資料。
+# added（YYYY-MM-DD）為選填：收錄日期，14 天內會標示「新收錄」並出現在 RSS。
 # sessions 為選填：活動分段舉行時列出各段起訖日與名稱，讓「即將舉行」與月曆只標示實際日期。
 # 報名時間尚未公布的活動，deadline 請填 "TBA"。
 
 - name: DEVCORE 實習生計畫（第十一屆）
   series: devcore-internship
   year: 2027
+  added: 2026-12-22
   date: 實習期間 2027 年 3 月至 7 月底
   description: 戴夫寇爾以紅隊演練為主軸的實習計畫，分為「紅隊常用技巧研究」與「紅隊未知技能研究與開發」兩個方向，預計招收 2–4 名。每週工作兩天，月薪 NT$18,000，另補助部分交通費。
   comment: 限大專院校大三（含）以上學生。報名需附履歷與簡答題 Write-up，1/14 前通知書審結果，2/3 前回應面試結果
@@ -23,6 +25,7 @@
 - name: SCAICT 聯合寒訓｜Web 攻防冬令營
   series: scaict-winter-camp
   year: 2027
+  added: 2026-12-22
   date: 1/21–1/24
   start: 2027-01-21
   end: 2027-01-24
@@ -40,6 +43,7 @@
 - name: SITCON 學生計算機年會 會眾索票
   series: sitcon
   year: 2027
+  added: 2026-12-22
   date: 年會 3/13
   description: SITCON 2027 的入場票依身分分開申請：經濟上需要支持的學生、偏鄉離島與港澳海外學生、開源貢獻者，以及開放所有人索取的一般票。
   comment: 開源築夢計畫另有交通與住宿補助。一般票分兩波，第一波 1/30 開放、第二波 2/14 開放，名額有限
@@ -56,9 +60,40 @@
   place: Taipei, Taiwan
   tags: [EDU, ONSITE]
 
+- name: 沙崙資安新秀大賽
+  series: shalun-rookie
+  year: 2027
+  added: 2026-12-23
+  date: 2027 年，日期待公布
+  description: 數位發展部數位產業署指導、資策會主辦的大專資安實作專題競賽，主題涵蓋工控、物聯網、零信任、後量子與 AI 資安。
+  comment: 2027 年活動尚未查到公告。2026 年於 5/15 中午 12:00 截止報名
+  verified: 2026-12-23
+  link: https://www.acw.org.tw/
+  deadline:
+    - "TBA"
+  timezone: Asia/Taipei
+  place: Tainan, Taiwan
+  tags: [EDU, ONSITE]
+
+- name: 大同資安體驗營
+  series: tatung-camp
+  year: 2027
+  added: 2026-12-23
+  date: 2027 年，日期待公布
+  description: 大同大學資訊工程學系舉辦的高中職一日資安營，上午學習網路封包與惡意程式實務，下午分組進行資安演練。
+  comment: 2027 年活動尚未查到公告。2026 年於 6/30 截止報名、限額 25 隊
+  verified: 2026-12-23
+  link: https://www.ttu.edu.tw/
+  deadline:
+    - "TBA"
+  timezone: Asia/Taipei
+  place: Taipei, Taiwan
+  tags: [EDU, ONSITE]
+
 - name: iPAS 資訊安全工程師能力鑑定
   series: ipas-ise
   year: 2027
+  added: 2026-12-22
   date: 2027 年考試日期待公布
   description: 經濟部產業發展署主辦的資安證照考試，分初級與中級，每年各舉行兩次，合格者由經濟部核發能力鑑定證書。
   comment: 116 年度簡章截至 2026/12/22 尚未公告。上一年度簡章於 12/24 公告、1/1 開放報名，建議年底起留意官網
@@ -74,6 +109,7 @@
 - name: GiCS 科技女婕思（資安闖天關）
   series: gics
   year: 2027
+  added: 2026-12-22
   date: 2027 年，日期待公布
   description: 專為高中職與大專校院女學生舉辦的競賽，分為 CTF 解題形式的「資安闖天關」與「創意發想賽」，每隊 3–5 人線上報名。
   comment: 2027 年活動尚未查到公告。2024 至 2026 年皆於 3/31 截止報名
@@ -587,4 +623,34 @@
     - "2026-03-31 23:59"
   timezone: Asia/Taipei
   place: Taiwan
+  tags: [EDU, ONSITE]
+
+- name: 沙崙資安新秀大賽
+  series: shalun-rookie
+  year: 2026
+  date: 決賽 9/11
+  start: 2026-09-11
+  end: 2026-09-11
+  description: 大專校院大二以上在校學生組隊參加的資安實作專題競賽，初賽書面審查，決賽於沙崙基地進行成品審查。
+  comment: 每位隊員須完成線上登錄，隊長另須於同一期限前寄送報名表
+  link: https://ievents.iii.org.tw/EventS.aspx?t=0&id=3124
+  deadline:
+    - "2026-05-15 12:00"
+  timezone: Asia/Taipei
+  place: Tainan, Taiwan
+  tags: [EDU, ONSITE]
+
+- name: 大同資安體驗營
+  series: tatung-camp
+  year: 2026
+  date: 7/8 09:00–16:00
+  start: 2026-07-08
+  end: 2026-07-08
+  description: 高中職學生 1–3 人組隊參加的一日資安營，內容為網路封包攔截分析與惡意程式偵測，下午進行資安演練。
+  comment: 限額 25 隊，額滿即截止
+  link: https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg225/2026%E5%A4%A7%E5%90%8C%E8%B3%87%E5%AE%89%E9%AB%94%E9%A9%97%E7%87%9F.pdf
+  deadline:
+    - "2026-06-30 23:59"
+  timezone: Asia/Taipei
+  place: Taipei, Taiwan
   tags: [EDU, ONSITE]

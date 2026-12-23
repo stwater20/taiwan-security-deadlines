@@ -1,0 +1,7 @@
+<div class="subscribe">
+  <a class="btn btn-primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2F{{ site.domain }}%2Fical%2F{{ include.feed }}.ical">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V9h14v11z"/></svg>
+    {{ include.label | default: "訂閱 Google 日曆" }}
+  </a>
+  <a class="btn" href="webcal://{{ site.domain }}/ical/{{ include.feed }}.ical">Apple / Outlook 日曆</a>
+</div>

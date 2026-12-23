@@ -1,0 +1,18 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%} Replaces the plugin default, which stamps every page with the build time. {%- endcomment -%}
+{%- assign checked = site.data.conferences | where_exp: "e", "e.verified" | sort: "verified" | last -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for doc in site.series -%}
+{%- assign mine = site.data.conferences | where: "series", doc.key | where_exp: "e", "e.verified" | sort: "verified" | last %}
+  <url><loc>{{ site.url }}{{ site.baseurl }}{{ doc.url }}</loc>{% if mine %}<lastmod>{{ mine.verified | date: '%Y-%m-%d' }}</lastmod>{% endif %}</url>
+{%- endfor -%}
+{%- for doc in site.html_pages -%}{%- if doc.sitemap != false and doc.url != '/404.html' %}
+  <url><loc>{{ site.url }}{{ site.baseurl }}{{ doc.url | replace: '/index.html', '/' }}</loc>
+  {%- if doc.url == '/' or doc.url == '/index.html' or doc.layout == 'category' or doc.url == '/calendar/' %}<lastmod>{{ checked.verified | date: '%Y-%m-%d' }}</lastmod>
+  {%- elsif doc.updated %}<lastmod>{{ doc.updated | date: '%Y-%m-%d' }}</lastmod>{% endif %}</url>
+{%- endif -%}{%- endfor %}
+</urlset>

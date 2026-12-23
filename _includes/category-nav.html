@@ -1,9 +1,14 @@
 <section class="series-index" aria-labelledby="h-cats">
-  <h2 id="h-cats" class="section-title">依類型瀏覽</h2>
+  <h2 id="h-cats" class="section-title">繼續瀏覽</h2>
   <ul class="series-grid">
     {%- for c in site.data.categories -%}{%- if c.key != include.current %}
-    <li><a href="{{ c.url | prepend: site.baseurl }}"><b>{{ c.name }}</b><span>{{ site.time | date: "%Y" }} 報名時間總整理</span></a></li>
+    <li><a href="{{ c.url | prepend: site.baseurl }}"><b>{{ c.name }}</b><span>報名截止與歷年時程</span></a></li>
     {%- endif -%}{%- endfor %}
-    <li><a href="{{ site.baseurl }}/"><b>所有活動倒數 →</b><span>台灣資安活動行事曆</span></a></li>
+    {%- if include.current != 'high-school' %}
+    <li><a href="{{ site.baseurl }}/high-school/"><b>高中生資安活動</b><span>高中職可參加的比賽與營隊</span></a></li>
+    {%- endif %}
+    {%- if include.current != 'calendar' %}
+    <li><a href="{{ site.baseurl }}/calendar/"><b>資安活動全年時程表</b><span>依月份查看該報名什麼</span></a></li>
+    {%- endif %}
   </ul>
 </section>

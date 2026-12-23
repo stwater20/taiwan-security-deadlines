@@ -8,23 +8,26 @@
 <meta name="theme-color" content="#0c1322" media="(prefers-color-scheme: dark)">
 <script>try{var t=localStorage.getItem('tsd:theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="{{ include.url }}">
+<link rel="alternate" type="application/rss+xml" title="新收錄的資安活動" href="{{ site.baseurl }}/feed.xml">
 <link rel="alternate" type="text/calendar" title="台灣資安活動截止日 (iCal)" href="{{ site.baseurl }}/ical/deadlines-all.ical">
 
+{%- assign og_name = include.image | default: "home" -%}{%- assign og_path = "/static/img/og/" | append: og_name | append: ".png" -%}
+{%- assign og_file = site.static_files | where: "path", og_path | first -%}{%- unless og_file -%}{%- assign og_path = "/static/img/og/home.png" -%}{%- endunless %}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taiwan Security Deadlines">
 <meta property="og:title" content="{{ include.title | escape }}">
 <meta property="og:description" content="{{ include.description | default: site.description | escape }}">
 <meta property="og:url" content="{{ include.url }}">
-<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/static/img/og.png">
+<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}{{ og_path }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="台灣資安競賽・課程報名時間總整理">
+<meta property="og:image:alt" content="{{ include.title | escape }}">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@{{ site.twitter_username }}">
 <meta name="twitter:title" content="{{ include.title | escape }}">
 <meta name="twitter:description" content="{{ include.description | default: site.description | escape }}">
-<meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}/static/img/og.png">
+<meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}{{ og_path }}">
 
 <link rel="icon" type="image/png" sizes="48x48" href="{{ site.baseurl }}/static/img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="{{ site.baseurl }}/static/img/icon-192.png">

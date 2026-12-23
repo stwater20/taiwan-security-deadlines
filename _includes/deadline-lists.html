@@ -12,7 +12,7 @@
       {%- assign tba_cards = tba_cards | append: rendered_card -%}
     {%- elsif deadline_epoch > now_epoch -%}
       {%- assign open_cards = open_cards | append: rendered_card -%}
-    {%- else -%}
+    {%- elsif include.past_from == nil or event.year >= include.past_from -%}
       {%- assign past_cards = past_cards | append: rendered_card -%}
     {%- endif -%}
   {%- endfor -%}
@@ -27,6 +27,6 @@
 </section>
 <p class="empty" id="empty" hidden>沒有符合條件的活動。可重設篩選，或查看其他日期與類型。</p>
 <details class="past" id="sec-past"{% if include.past_open %} open{% endif %}{% if past_cards == '' %} hidden{% endif %}>
-  <summary><h2 class="section-title">已截止・歷年時程 <small id="past-count"></small></h2></summary>
+  <summary><h2 class="section-title">{{ include.past_title | default: '已截止・歷年時程' }} <small id="past-count"></small></h2></summary>
   <div class="list" id="list-past">{{ past_cards }}</div>
 </details>

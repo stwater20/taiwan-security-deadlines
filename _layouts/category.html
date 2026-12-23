@@ -1,14 +1,16 @@
 {%- assign y1 = site.time | date: "%Y" -%}
 {%- assign y2 = y1 | plus: 1 -%}
-{%- assign page_title = y1 | append: "–" | append: y2 | append: " " | append: page.title | append: "｜台灣資安活動行事曆" -%}
+{%- assign page_title = y1 | append: "–" | append: y2 | append: " " | append: page.title | append: "｜資安行事曆" -%}
 {%- assign page_url = site.url | append: site.baseurl | append: page.url -%}
 {%- assign home_url = site.url | append: site.baseurl | append: "/" -%}
-{%- assign cat_series = site.series | where: "category", page.category | sort: "order" -%}
+{%- if page.audience_key -%}{%- assign cat_series = site.series | where_exp: "s", "s.audiences contains page.audience_key" | sort: "order" -%}{%- else -%}{%- assign cat_series = site.series | where: "category", page.category | sort: "order" -%}{%- endif -%}
+{%- assign short_title = page.short_title -%}{%- unless short_title -%}{%- assign cat = site.data.categories | where: "key", page.category | first -%}{%- assign short_title = cat.name -%}{%- endunless -%}
+{%- assign page_key = page.audience_key | default: page.category -%}
 {%- assign keys = cat_series | map: "key" | join: "," | split: "," -%}
 <!doctype html>
 <html lang="zh-Hant-TW">
   <head>
-    {% include head.html title=page_title url=page_url description=page.description %}
+    {% include head.html title=page_title url=page_url description=page.description image=page_key %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -17,7 +19,7 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "台灣資安活動行事曆", "item": "{{ home_url }}" },
-            { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": "{{ page_url }}" }
+            { "@type": "ListItem", "position": 2, "name": {{ short_title | jsonify }}, "item": "{{ page_url }}" }
           ]
         },
         {
@@ -46,15 +48,15 @@
     <header class="hero hero-sub">
       <div class="wrap">
         {% include topbar.html %}
-        <nav class="crumbs" aria-label="麵包屑"><a href="{{ site.baseurl }}/">所有活動</a><span aria-hidden="true">›</span><span>{{ page.title }}</span></nav>
-        <h1>{{ y1 }}–{{ y2 }} {{ page.h1 }}</h1>
+        <nav class="crumbs" aria-label="麵包屑"><a href="{{ site.baseurl }}/">所有活動</a><span aria-hidden="true">›</span><span>{{ short_title }}</span></nav>
+        {%- assign category_entries = site.data.conferences | where_exp: "event", "keys contains event.series" %}
+        <div class="hero-grid">
+        <div class="hero-copy">
+        <h1><span>{{ y1 }}–{{ y2 }}</span> <span>{{ page.h1 }}</span></h1>
         <p class="lead">{{ page.lead }}</p>
-        <div class="subscribe">
-          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2F{{ site.domain }}%2Fical%2Fdeadlines-all.ical">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V9h14v11z"/></svg>
-            訂閱所有截止日到 Google 日曆
-          </a>
-          <a class="btn" href="webcal://{{ site.domain }}/ical/deadlines-all.ical">Apple / Outlook 日曆</a>
+        {% if page.audience_key %}{% include subscribe.html feed="deadlines-all" %}{% else %}{% assign sub_label = "訂閱這個分類" %}{% include subscribe.html feed=page.category label=sub_label %}{% endif %}
+        </div>
+        {% include next-deadlines.html entries=category_entries %}
         </div>
       </div>
     </header>
@@ -62,11 +64,10 @@
     <main id="list" class="wrap">
       <p class="notice" role="note">資訊整理自各主辦單位公開資料，僅供參考；報名前請以<b>主辦單位官方公告</b>為準。<a href="{{ site.baseurl }}/disclaimer/">免責聲明</a></p>
 
-      {%- assign category_entries = site.data.conferences | where_exp: "event", "keys contains event.series" -%}
       {% include deadline-lists.html entries=category_entries series_links=true %}
 
       <section class="series-index" aria-labelledby="h-series">
-        <h2 id="h-series" class="section-title">{{ page.title }}一覽</h2>
+        <h2 id="h-series" class="section-title">{{ short_title }}一覽</h2>
         <ul class="series-grid">
           {%- for s in cat_series %}
           <li><a href="{{ s.url | prepend: site.baseurl }}"><b>{{ s.name }}</b><span>{{ s.schedule }}</span></a></li>
@@ -80,7 +81,7 @@
 
       {% if page.category == 'conferences' %}{% include research-tools.html %}{% endif %}
 
-      {% include category-nav.html current=page.category %}
+      {% include category-nav.html current=page_key %}
     </main>
 
     {% include footer.html %}

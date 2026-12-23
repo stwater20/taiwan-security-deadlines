@@ -1,0 +1,25 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>台灣資安活動行事曆：新收錄活動</title>
+  <link>{{ site.url }}{{ site.baseurl }}/</link>
+  <description>{{ site.description | xml_escape }}</description>
+  <language>zh-TW</language>
+  <atom:link href="{{ site.url }}{{ site.baseurl }}/feed.xml" rel="self" type="application/rss+xml"/>
+  {%- assign added = site.data.conferences | where_exp: "e", "e.added" | sort: "added" | reverse -%}
+  {%- for e in added limit: 30 %}
+  {%- assign s = site.series | where: "key", e.series | first %}
+  <item>
+    <title>{{ e.name | append: " " | append: e.year | xml_escape }}</title>
+    <link>{{ site.url }}{{ site.baseurl }}{{ s.url | default: "/" }}</link>
+    <guid isPermaLink="false">{{ e.name | append: e.year | slugify }}</guid>
+    <pubDate>{{ e.added | date: "%a, %d %b %Y 08:00:00 +0800" }}</pubDate>
+    <description>{% capture body %}{% for d in e.deadline %}{{ e.deadline_labels[forloop.index0] | default: "報名截止" }}：{% if d == "TBA" %}尚未公布{% else %}{{ d }}{% endif %}。{% endfor %}{{ e.description }}{% endcapture %}{{ body | xml_escape }}</description>
+  </item>
+  {%- endfor %}
+</channel>
+</rss>

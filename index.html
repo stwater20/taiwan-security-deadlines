@@ -85,11 +85,12 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
           <span class="ical-links">iCal：
             <a href="{{ site.baseurl }}/ical/deadlines-all.ical">全部</a> ·
             <a href="{{ site.baseurl }}/ical/deadlines-onsite.ical">實體</a> ·
-            <a href="{{ site.baseurl }}/ical/deadlines-online.ical">線上</a>
+            <a href="{{ site.baseurl }}/ical/deadlines-online.ical">線上</a> ·
+            <a href="{{ site.baseurl }}/feed.xml">RSS 新收錄</a>
           </span>
         </div>
         </div>
-        {% include next-deadlines.html %}
+        {% include next-deadlines.html entries=site.data.conferences %}
         </div>
       </div>
     </header>
@@ -146,21 +147,23 @@ a.st-coffee:focus-visible { outline: 2px solid currentColor; outline-offset: 4px
 
       <nav class="discovery-grid" aria-label="選擇你的下一步">
         <a href="{{ site.baseurl }}/getting-started/"><b>第一次接觸資安？</b><span>從 CTF、營隊或年會找到起點</span></a>
-        <a href="{{ site.baseurl }}/conferences/"><b>準備分享研究成果</b><span>查看研討會與議程徵稿期限</span></a>
+        <a href="{{ site.baseurl }}/conferences/"><b>準備投稿研討會</b><span>查看研討會與議程徵稿期限</span></a>
+        <a href="{{ site.baseurl }}/high-school/"><b>我是高中職學生</b><span>可參加的 CTF 比賽與資安營隊</span></a>
+        <a href="{{ site.baseurl }}/calendar/"><b>全年時程表</b><span>依月份查看該報名什麼</span></a>
+        <a href="{{ site.baseurl }}/careers/"><b>找實習與獎學金</b><span>申請期限與準備方向</span></a>
         <a href="{{ site.baseurl }}/share/"><b>讓更多人找到活動</b><span>分享行事曆・推薦活動收錄</span></a>
       </nav>
 
       <section class="series-index" aria-labelledby="h-series">
-        <h2 id="h-series" class="section-title">活動介紹與歷年報名時程</h2>
-        <ul class="series-grid">
+        <h2 id="h-series" class="section-title">依類型找活動 <small>點進活動看歷年時程與報名方式</small></h2>
+        <div class="type-columns">
           {%- assign all_series = site.series | sort: "order" -%}
-          {%- for s in all_series %}
-          <li><a href="{{ s.url | prepend: site.baseurl }}"><b>{{ s.name }}</b><span>{{ s.kind }}</span></a></li>
+          {%- for c in site.data.categories %}
+          <div><h3><a href="{{ c.url | prepend: site.baseurl }}">{{ c.name }}</a></h3>
+          <ul>{% for s in all_series %}{% if s.category == c.key %}<li><a href="{{ s.url | prepend: site.baseurl }}">{{ s.name }}</a></li>{% endif %}{% endfor %}</ul></div>
           {%- endfor %}
-        </ul>
+        </div>
       </section>
-
-      {% include category-nav.html %}
 
       {% include research-tools.html %}
 

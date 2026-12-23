@@ -1,0 +1,5 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign keys = site.series | where: "category", "certifications" | map: "key" -%}{%- assign conferences = site.data.conferences | where_exp: "conf", "keys contains conf.series" -%}{%- include ical.ics conferences=conferences calname="資安證照截止日" -%}

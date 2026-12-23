@@ -3,6 +3,8 @@
   "name": {{ include.conf.name | append: " " | append: include.conf.year | jsonify }},
   "description": {{ include.conf.description | strip | jsonify }},
   "url": {{ include.conf.link | jsonify }},
+  {%- assign og_path = "/static/img/og/" | append: include.conf.series | append: ".png" -%}{%- assign og_file = site.static_files | where: "path", og_path | first -%}{%- unless og_file -%}{%- assign og_path = "/static/img/og/home.png" -%}{%- endunless %}
+  "image": "{{ site.url }}{{ site.baseurl }}{{ og_path }}",
   "startDate": "{{ include.conf.start | date: '%Y-%m-%d' }}",
   "endDate": "{{ include.conf.end | default: include.conf.start | date: '%Y-%m-%d' }}",
   {%- assign event_series = site.series | where: "key", include.conf.series | first -%}

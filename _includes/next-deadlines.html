@@ -1,7 +1,7 @@
 {%- comment -%} Open deadlines, soonest first. main.js keeps the first four current. {%- endcomment -%}
 {%- assign now_epoch = site.time | date: '%s' | plus: 0 -%}
 {%- assign rows = '' -%}
-{%- for event in site.data.conferences -%}
+{%- for event in include.entries -%}
   {%- assign event_prevyear = event.year | minus: 1 -%}
   {%- assign offset = '-1200' -%}{%- if event.timezone == 'Asia/Taipei' -%}{%- assign offset = '+0800' -%}{%- endif -%}
   {%- for raw in event.deadline -%}{%- if raw != 'TBA' -%}
@@ -14,13 +14,19 @@
   {%- endif -%}{%- endfor -%}
 {%- endfor -%}
 {%- assign rows = rows | split: '^' | sort -%}
+{%- assign board_tba = false -%}{%- for event in include.entries -%}{%- if event.deadline contains 'TBA' -%}{%- assign board_tba = true -%}{%- endif -%}{%- endfor -%}
 <aside class="board" aria-labelledby="h-board">
-  <h2 id="h-board">接下來的期限</h2>
+  <h2 id="h-board">{% if rows.size > 0 %}接下來的期限{% else %}目前狀態{% endif %}</h2>
+  {%- if rows.size > 0 %}
   <p class="board-next"><b id="stat-next">{{ rows.size }} 筆</b><span id="stat-next-label">待截止</span></p>
   <ol id="next-list">
     {%- for row in rows %}{% assign f = row | split: '~' %}
     <li data-id="{{ f[1] }}"{% if forloop.index > 4 %} hidden{% endif %}><a href="#{{ f[1] }}"><b>{{ f[2] }}</b><span>{{ f[3] }}<small>{{ f[4] }}</small></span></a></li>
     {%- endfor %}
   </ol>
-  <p class="board-foot"><span id="stat-open">{{ rows.size }}</span> 筆待截止・共收錄 {{ site.data.conferences.size }} 筆活動</p>
+  <p class="board-foot"><span id="stat-open">{{ rows.size }}</span> 筆待截止・共收錄 {{ include.entries.size }} 筆{{ include.unit | default: "活動" }}</p>
+  {%- else %}
+  <p class="board-next"><b class="board-state">{% if board_tba %}期限待公布{% elsif include.kind == 'cfp' %}徵稿已截止{% else %}本屆已截止{% endif %}</b><span>{% if include.kind == 'cfp' %}會眾報名時間請見官方公告{% elsif include.schedule %}往年時程：{{ include.schedule }}{% elsif board_tba %}官方公告後會更新倒數{% else %}下一屆時程公布後會更新{% endif %}</span></p>
+  <p class="board-foot">訂閱日曆後，期限公布會自動出現在你的行事曆</p>
+  {%- endif %}
 </aside>

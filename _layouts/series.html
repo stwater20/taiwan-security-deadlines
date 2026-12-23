@@ -7,15 +7,30 @@
     {%- if entry_start > latest_start -%}{%- assign latest = entry -%}{%- endif -%}
   {%- endif -%}
 {%- endfor -%}
-{%- assign deadline_topic = '報名時間、截止日與歷年時程' -%}
-{%- if page.category == 'conferences' -%}{%- assign deadline_topic = '研討會日期、報名與徵稿 CFP 截止' -%}{%- endif -%}
-{%- assign page_title = page.name | append: " " | append: latest.year | append: " " | append: deadline_topic | append: "｜台灣資安活動行事曆" -%}
+{%- assign has_cfp = false -%}{%- for entry in entries -%}{%- if entry.deadline_kind == 'cfp' -%}{%- assign has_cfp = true -%}{%- endif -%}{%- endfor -%}
+{%- assign topic = '報名時間' -%}
+{%- if has_cfp -%}{%- assign topic = '報名與徵稿時間' -%}{%- elsif page.category == 'careers' -%}{%- assign topic = '申請時間' -%}{%- elsif page.category == 'certifications' -%}{%- assign topic = '報名與考試日期' -%}{%- endif -%}
+{%- capture page_title -%}{{ page.name }} {{ latest.year }} {{ topic }}｜資安行事曆{%- endcapture -%}
+{%- comment -%} Lead the description with the next deadline, or the current state. {%- endcomment -%}
+{%- assign now_epoch = site.time | date: '%s' | plus: 0 -%}{%- assign next_epoch = 0 -%}{%- assign next_text = '' -%}{%- assign last_epoch = 0 -%}{%- assign last_text = '' -%}{%- assign any_tba = false -%}
+{%- for entry in entries -%}{%- for raw in entry.deadline -%}
+  {%- if raw == 'TBA' -%}{%- assign any_tba = true -%}{%- else -%}
+  {%- assign prev = entry.year | minus: 1 -%}{%- assign when = raw | replace: '%y', entry.year | replace: '%Y', prev -%}
+  {%- assign epoch = when | append: ' +0800' | date: '%s' | plus: 0 -%}
+  {%- if epoch > now_epoch -%}{%- if next_epoch == 0 or epoch < next_epoch -%}{%- assign next_epoch = epoch -%}{%- capture next_text -%}{{ entry.deadline_labels[forloop.index0] | default: '報名截止' }}：{{ when | date: '%Y/%m/%d %H:%M' }}。{%- endcapture -%}{%- endif -%}
+  {%- elsif epoch > last_epoch -%}{%- assign last_epoch = epoch -%}{%- capture last_text -%}{{ entry.deadline_labels[forloop.index0] | default: '報名截止' }}：{{ when | date: '%Y/%m/%d %H:%M' }}（已過）。{%- endcapture -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}{%- endfor -%}
+{%- if next_text == '' -%}{%- if any_tba -%}{%- capture next_text -%}{{ latest.year }} 年期限尚未公布，附往年時程。{%- endcapture -%}{%- else -%}{%- assign next_text = last_text -%}{%- endif -%}{%- endif -%}
+{%- assign meta_description = next_text | append: page.description -%}
+{%- assign cat = site.data.categories | where: "key", page.category | first -%}
+{%- assign checked = entries | where_exp: "e", "e.verified" | sort: "verified" | last -%}
 {%- assign page_url = site.url | append: site.baseurl | append: page.url -%}
 {%- assign home_url = site.url | append: site.baseurl | append: "/" -%}
 <!doctype html>
 <html lang="zh-Hant-TW">
   <head>
-    {% include head.html title=page_title url=page_url description=page.description %}
+    {% include head.html title=page_title url=page_url description=meta_description image=page.key %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -24,8 +39,19 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "台灣資安活動行事曆", "item": "{{ home_url }}" },
-            { "@type": "ListItem", "position": 2, "name": {{ page.name | jsonify }}, "item": "{{ page_url }}" }
+            { "@type": "ListItem", "position": 2, "name": {{ cat.name | jsonify }}, "item": "{{ site.url }}{{ site.baseurl }}{{ cat.url }}" },
+            { "@type": "ListItem", "position": 3, "name": {{ page.name | jsonify }}, "item": "{{ page_url }}" }
           ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "{{ page_url }}",
+          "url": "{{ page_url }}",
+          "name": {{ page_title | jsonify }},
+          "description": {{ meta_description | jsonify }},
+          "inLanguage": "zh-Hant-TW",
+          {% if checked %}"dateModified": "{{ checked.verified | date: '%Y-%m-%d' }}",{% endif %}
+          "isPartOf": { "@id": "{{ home_url }}#website" }
         }
         {%- for conf in entries -%}{%- if conf.start -%},
         {% include event-jsonld.html conf=conf %}
@@ -40,29 +66,40 @@
     <header class="hero hero-sub">
       <div class="wrap">
         {% include topbar.html %}
-        <nav class="crumbs" aria-label="麵包屑"><a href="{{ site.baseurl }}/">所有活動</a><span aria-hidden="true">›</span><span>{{ page.name }}</span></nav>
-        <h1>{{ page.name }} {{ latest.year }}{% if page.category == 'conferences' %} 報名與徵稿{% else %} 報名時間{% endif %}</h1>
+        <nav class="crumbs" aria-label="麵包屑"><a href="{{ site.baseurl }}/">所有活動</a><span aria-hidden="true">›</span><a href="{{ cat.url | prepend: site.baseurl }}">{{ cat.name }}</a><span aria-hidden="true">›</span><span>{{ page.name }}</span></nav>
+        <div class="hero-grid">
+        <div class="hero-copy">
+        <h1><span>{{ page.name }}</span> <span>{{ latest.year }} {{ topic }}</span></h1>
         <p class="lead">{{ page.description }}</p>
+        {% include subscribe.html feed=page.category label="訂閱這類期限" %}
+        </div>
+        {% include next-deadlines.html entries=entries schedule=page.schedule unit="歷年資料" kind=latest.deadline_kind %}
+        </div>
         <dl class="facts">
           {% if page.organizer %}<div><dt>主辦單位</dt><dd>{{ page.organizer }}</dd></div>{% endif %}
           {% if page.audience %}<div><dt>參加對象</dt><dd>{{ page.audience }}</dd></div>{% endif %}
           {% if page.schedule %}<div><dt>往年時程</dt><dd>{{ page.schedule }}</dd></div>{% endif %}
           {% if page.official %}<div><dt>官方網站</dt><dd><a href="{{ page.official }}" target="_blank" rel="noopener">{{ page.official | remove: "https://" | remove: "http://" | split: "?" | first }}</a></dd></div>{% endif %}
         </dl>
-        <div class="subscribe">
-          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2F{{ site.domain }}%2Fical%2Fdeadlines-all.ical">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V9h14v11z"/></svg>
-            訂閱所有截止日到 Google 日曆
-          </a>
-          <a class="btn" href="webcal://{{ site.domain }}/ical/deadlines-all.ical">Apple / Outlook 日曆</a>
-        </div>
       </div>
     </header>
 
     <main id="list" class="wrap">
       <p class="notice" role="note">資訊整理自各主辦單位公開資料，僅供參考；報名前請以<b>主辦單位官方公告</b>為準。<a href="{{ site.baseurl }}/disclaimer/">免責聲明</a></p>
 
-      {% include deadline-lists.html entries=entries past_open=true %}
+      {% include deadline-lists.html entries=entries past_open=true past_from=latest.year past_title="已截止" %}
+
+      {% include deadline-rows.html entries=entries %}
+      {%- if rows.size > 0 %}
+      <section aria-labelledby="h-history">
+        <h2 id="h-history" class="section-title">{{ page.name }} 歷年時程</h2>
+        <div class="table-wrap"><table class="timetable"><thead><tr><th>截止時間</th><th>期限</th><th>活動日期</th><th>公告</th></tr></thead><tbody>
+        {%- for row in rows reversed %}{% assign f = row | split: '~' %}
+        <tr><td><b>{{ f[4] }}</b> {{ f[5] }}</td><td>{{ f[2] }}</td><td>{{ f[8] }}</td><td><a href="{{ f[7] }}" target="_blank" rel="noopener">官網</a></td></tr>
+        {%- endfor %}
+        </tbody></table></div>
+      </section>
+      {%- endif %}
 
       <article class="prose">
         {{ content }}
@@ -70,15 +107,17 @@
 
       {% include series-faq.html latest=latest %}
 
+      {%- assign siblings = site.series | where: "category", page.category | sort: "order" -%}
+      {%- if siblings.size > 1 %}
       <section class="series-index" aria-labelledby="h-series">
-        <h2 id="h-series" class="section-title">其他台灣資安活動</h2>
+        <h2 id="h-series" class="section-title">其他{{ cat.name }}</h2>
         <ul class="series-grid">
-          {%- assign all_series = site.series | sort: "order" -%}
-          {%- for s in all_series -%}{%- if s.key != page.key %}
+          {%- for s in siblings -%}{%- if s.key != page.key %}
           <li><a href="{{ s.url | prepend: site.baseurl }}"><b>{{ s.name }}</b><span>{{ s.kind }}</span></a></li>
           {%- endif -%}{%- endfor %}
         </ul>
       </section>
+      {%- endif %}
 
       {% include category-nav.html %}
     </main>

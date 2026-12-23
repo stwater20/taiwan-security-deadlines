@@ -41,6 +41,64 @@
   var section = document.getElementById('upcoming');
   if (section) section.hidden = shown === 0;
 
+  // Cards: "new" badge for two weeks, calendar menu and .ics download ----------
+  Array.prototype.forEach.call(document.querySelectorAll('.tag-new'), function (el) {
+    var age = (today() - day(el.getAttribute('data-added'))) / DAY;
+    el.hidden = age < 0 || age > 14;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.cal-menu'), function (el) { el.hidden = false; });
+
+  function icsText(value) {
+    return String(value || '').replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, '\\n');
+  }
+  // RFC 5545 limits a line to 75 octets; count bytes, not characters.
+  function fold(line) {
+    var out = '', size = 0;
+    Array.from(line).forEach(function (ch) {
+      var n = unescape(encodeURIComponent(ch)).length;
+      if (size + n > 74) { out += '\r\n '; size = 1; }
+      out += ch; size += n;
+    });
+    return out;
+  }
+  function downloadICS(card) {
+    // Google's link already holds the exact deadline in UTC.
+    var stamp = /dates=(\d{8}T\d{6}Z)/.exec(card.querySelector('.gcal').href);
+    if (!stamp) return;
+    var label = card.getAttribute('data-deadline-label');
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SecTools.tw//Taiwan Security Deadlines//ZH-TW',
+      'BEGIN:VEVENT', 'UID:' + encodeURIComponent(card.id) + '@taiwan-security-deadlines',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ''),
+      'DTSTART:' + stamp[1], 'DTEND:' + stamp[1],
+      'SUMMARY:' + icsText(card.getAttribute('data-name') + ' ' + label),
+      'DESCRIPTION:' + icsText(card.getAttribute('data-comment') + '\n' + card.getAttribute('data-link')),
+      'LOCATION:' + icsText(card.getAttribute('data-place')),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(label), 'TRIGGER:-P1D', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'];
+    var url = URL.createObjectURL(new Blob([lines.map(fold).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' }));
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = card.id + '.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  document.addEventListener('click', function (e) {
+    var ics = e.target.closest('.ics');
+    if (ics) downloadICS(ics.closest('.card'));
+    Array.prototype.forEach.call(document.querySelectorAll('.cal-menu[open]'), function (menu) {
+      if (!menu.contains(e.target) || e.target.closest('.cal-menu div')) menu.open = false;
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    var open = document.querySelector('.cal-menu[open]');
+    if (e.key === 'Escape' && open) { open.open = false; open.querySelector('summary').focus(); }
+    var q = document.getElementById('q');
+    if (e.key === '/' && q && !e.metaKey && !e.ctrlKey && !e.altKey &&
+        !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { e.preventDefault(); q.focus(); }
+  });
+
   // Month calendar ----------------------------------------------------------
   var calendar = document.getElementById('calendar');
   var switcher = document.getElementById('view-switch');
@@ -141,6 +199,7 @@
 
   function setView(name) {
     view = name;
+    window.deadlineView = name;
     calendar.hidden = name !== 'calendar';
     listView.hidden = name === 'calendar';
     Array.prototype.forEach.call(switcher.children, function (b) {
@@ -152,7 +211,7 @@
   switcher.hidden = false;
   switcher.addEventListener('click', function (e) {
     var b = e.target.closest('[data-view]');
-    if (b) setView(b.getAttribute('data-view'));
+    if (b) { setView(b.getAttribute('data-view')); window.syncDeadlineURL(); }
   });
   document.getElementById('cal-prev').addEventListener('click', function () { shift(-1); });
   document.getElementById('cal-next').addEventListener('click', function () { shift(1); });
@@ -161,5 +220,7 @@
   document.addEventListener('click', function (e) {
     if (view === 'calendar' && e.target.closest('#next-list a')) setView('list');
   });
+  // Shared links may open the calendar; a card anchor always means the list.
+  if (new URLSearchParams(location.search).get('view') === 'calendar' && !location.hash) setView('calendar');
   window.onDeadlinesFiltered = function () { if (view === 'calendar') render(); };
 })();

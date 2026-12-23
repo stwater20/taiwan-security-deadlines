@@ -3,6 +3,7 @@ key: "gics"
 name: "GiCS 科技女婕思"
 kind: "資安競賽・女學生"
 category: "ctf"
+audiences: ["high-school"]
 order: 18
 organizer: "台北市電腦公會、國家高速網路與計算中心"
 audience: "高中職與大專校院在學女學生，每隊 3–5 人"

@@ -17,7 +17,7 @@
     {%- else %}<b>{{ deadline | date: "%-m/%-d" }}</b><span>{{ deadline | date: "%Y" }}</span>{% endif -%}
   </div>
   <div class="card-main">
-    <p class="card-label"><span class="dl-label">{{ deadline_label }}</span>{% if conf_category %}<span class="tag tag-cat">{{ conf_category.name }}</span>{% endif %}
+    <p class="card-label"><span class="dl-label">{{ deadline_label }}</span>{% if conf.added %}<span class="tag tag-new" data-added="{{ conf.added | date: '%Y-%m-%d' }}" hidden>新收錄</span>{% endif %}{% if conf_category %}<span class="tag tag-cat">{{ conf_category.name }}</span>{% endif %}
       {%- for tag in conf.tags -%}{%- if tag != 'EDU' -%}
       {%- assign t = site.data.types | where: "tag", tag | first -%}
       <span class="tag">{{ t.name | default: tag }}</span>
@@ -45,7 +45,7 @@
     <div class="countdown" aria-label="倒數"><span class="cd-num">{% if deadline == "TBA" %}尚未公布{% endif %}</span><span class="cd-unit"></span></div>
     <time class="dl-time" {% if deadline != "TBA" %}datetime="{{ deadline | date: '%Y-%m-%dT%H:%M' }}"{% endif %}>{% if deadline == "TBA" %}期限待主辦單位公告{% else %}{{ deadline | date: "%Y/%m/%d %H:%M" }}{% endif %}</time>
     <div class="actions">
-      {% if deadline != "TBA" %}<a class="btn btn-sm gcal" href="#" target="_blank" rel="noopener" hidden>加入日曆</a>{% endif %}
+      {% if deadline != "TBA" %}<details class="cal-menu" hidden><summary class="btn btn-sm">加入日曆</summary><div><a class="gcal" href="#" target="_blank" rel="noopener">Google 日曆</a><button type="button" class="ics">Apple／Outlook（.ics）</button></div></details>{% endif %}
       {% if conf_series and include.series_links %}<a class="btn btn-sm" href="{{ conf_series.url | prepend: site.baseurl }}">歷年時程</a>{% endif %}
       <button type="button" class="btn btn-sm fav" aria-pressed="false" aria-label="收藏 {{ conf.name | escape }} {{ conf.year }} {{ deadline_label | escape }}">收藏</button>
       <a class="btn btn-sm share" href="#{{ conf_id }}" title="複製這個活動的連結">分享</a>
